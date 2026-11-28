@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T06:51:32.295418+00:00",
+  "updatedAt": "2026-11-28T14:36:37.847157+00:00",
   "source": "Viidad + SKENE.INFO + Apify Facebook public Tallinn event listings",
   "events": [
     {
@@ -786,7 +786,7 @@
       "address": "Pikk tänav 43, 10133 Tallinn, Harju maakond",
       "district": "Kesklinn",
       "category": "Kontsert",
-      "price": "€10",
+      "price": "from €5",
       "url": "https://fienta.com/et/grazhdanskaya-oborona-poluakustika-hity-i-redkie-pesni",
       "seller": "Fienta",
       "age": "Kontrolli korraldajalt",
