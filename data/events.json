@@ -1,7 +1,24 @@
 {
-  "updatedAt": "2026-11-29T06:47:57.609511+00:00",
+  "updatedAt": "2026-11-29T14:37:13.151348+00:00",
   "source": "Viidad + SKENE.INFO + Apify Facebook public Tallinn event listings",
   "events": [
+    {
+      "id": 1250365973,
+      "title": "Party in Suhkrumoll",
+      "date": "2026-11-29",
+      "time": "18:00",
+      "venue": "Party in Suhkrumoll",
+      "address": "Vene tn 37, 10123 Tallinn, 10123 Tallinn, Tallinn",
+      "district": "Kesklinn",
+      "category": "Ööklubi",
+      "price": "€70",
+      "url": "https://fienta.com/et/party-in-suhkrumoll",
+      "seller": "Fienta",
+      "age": "Kontrolli korraldajalt",
+      "directTicket": false,
+      "soldOut": false,
+      "unverified": true
+    },
     {
       "id": 3751593670,
       "title": "HU? / EiK Kultuurikatlas",
