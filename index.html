@@ -117,8 +117,17 @@ form.addEventListener('submit',async function(event){
   button.textContent='Päring saadetud';
  }catch(error){
   status.className='field wide error';
-  status.textContent='Päringu saatmine ei õnnestunud. Proovi uuesti. Kui viga kordub, kontrolli internetiühendust.';
-  button.disabled=false;button.textContent='Saada päring';sending=false;
+  status.textContent='Automaatne saatmine ei õnnestunud: '+(error && error.message ? error.message : 'ühenduse või teenuse viga')+'. ';
+  const fallback=document.createElement('button');
+  fallback.type='button';
+  fallback.textContent='Saada tavalisel viisil';
+  fallback.style.cssText='display:block;margin-top:12px;padding:12px 16px;border:1px solid #e3c17b;border-radius:8px;background:#e3c17b;color:#17120c;font-weight:800;cursor:pointer;';
+  fallback.addEventListener('click',function(){
+   form.action='https://formsubmit.co/tarbejakob@gmail.com';
+   form.submit();
+  });
+  status.appendChild(fallback);
+  button.disabled=false;button.textContent='Proovi uuesti';sending=false;
  }
 });
 })();
