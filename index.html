@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
+<script>
+(function(){var now=new Date();var month=now.getMonth(),day=now.getDate();if(month===11||(month===0&&day<=6))document.documentElement.classList.add('nightly-christmas');})();
+</script>
 <meta name="description" content="NIGHTLY – Tallinna peod, kontserdid ja festivalid. Leia Tallinna üritusi, vaata detaile ja ava asukoht Google Mapsis.">
 <title>Tallinna üritused, kontserdid ja festivalid | NIGHTLY</title>
 <link rel="canonical" href="https://nightlyest.netlify.app/">
@@ -50,6 +53,21 @@ header .nav a{padding:10px 2px;cursor:pointer}
 .sourcesSection p{color:var(--muted)}
 #mapFallback,#googleFrame{height:420px;width:100%;border:0;background:#18181b}
 @media(max-width:650px){header{height:auto;min-height:68px;flex-wrap:wrap;gap:5px;padding:12px 16px}header .nav{order:3;width:100%;justify-content:space-between}header .brand{font-size:19px}#uritused,#kaart,#allikad{scroll-margin-top:120px}}
+
+/* NIGHTLY Christmas 2026: CSS only, no images or network requests */
+.nightly-christmas header{border-bottom-color:#ad8550}
+.nightly-christmas .brand::after{content:"✦";display:inline-block;margin-left:9px;color:#e3c17b;font-size:12px;vertical-align:top;transform:rotate(15deg)}
+.nightly-christmas .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 30%,#71532632,transparent 58%),linear-gradient(145deg,#171417,#09090b)}
+.nightly-christmas .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.65;background-image:radial-gradient(2px 2px at 12% 18%,#fff8e4 80%,transparent),radial-gradient(2px 2px at 46% 38%,#e3c17b 80%,transparent),radial-gradient(2px 2px at 83% 22%,#fff8e4 80%,transparent),radial-gradient(1px 1px at 67% 77%,#fff8e4 80%,transparent),radial-gradient(2px 2px at 94% 63%,#e3c17b 80%,transparent);background-size:230px 190px}
+.nightly-christmas .hero::after{content:"✦     ❄       ✦       ❄        ✦";position:absolute;right:5%;top:12px;color:#e3c17b;opacity:.8;font-size:18px;letter-spacing:16px;pointer-events:none;white-space:nowrap}
+.nightly-christmas .hero>div{position:relative;z-index:1}
+.nightly-christmas .holiday-greeting{display:none}
+.nightly-christmas .holiday-greeting{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:8px 13px;border:1px solid #aa8748;border-radius:20px;background:#282116bd;color:#efd7a7;font-size:11px;font-weight:800;letter-spacing:.08em}
+.nightly-christmas .orb{box-shadow:0 0 0 16px #bd92410b,0 0 0 55px #e3c17b05,inset 0 0 50px #d3a85510,0 0 105px #c3953348}
+.nightly-christmas .hero-graphic::before{content:"❄";position:absolute;top:8%;left:13%;font-size:30px;color:#e3c17b;opacity:.9}
+.nightly-christmas .hero-graphic::after{content:"✧";position:absolute;bottom:5%;right:12%;font-size:34px;color:#f7ecd5;opacity:.8}
+.nightly-christmas .sectionline h2::after{content:" ❄";font-size:.65em;color:#e3c17b}
+@media(max-width:650px){.nightly-christmas .hero::after{font-size:12px;letter-spacing:8px;top:10px;right:0}.nightly-christmas .hero{padding-top:46px}}
 </style>
 <style>
 #mapFallback{display:none;height:380px;width:100%;border:0;background:#252525}
@@ -57,7 +75,7 @@ header .nav a{padding:10px 2px;cursor:pointer}
 </head>
 <body>
 <header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="/koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
-<section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
+<section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused">
 <div class="toolbar"><input class="control" id="search" placeholder="⌕  Otsi üritust, artisti või klubi"><select class="control" id="district"><option value="">Kõik linnaosad</option></select><input class="control" type="date" id="date" aria-label="Kuupäev"><select class="control" id="age"><option value="">Iga vanusepiirang</option><option value="18+">18+</option><option value="muu">Muud / teadmata</option></select><button class="reset" id="reset">Tühjenda</button></div>
 <div class="chips" id="chips"></div>
