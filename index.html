@@ -30,8 +30,10 @@ footer{border-top:1px solid #3c332b;margin-top:45px;padding:22px 0;color:#988d7e
 <main><div class="eyebrow">NIGHTLY · TALLINN</div><h1>Saada <em>reklaamipäring.</em></h1>
 <p class="lead">Vali reklaamipakett ning kirjelda oma üritust. Vastame sinu koostöösoovile eraldi. Päringu saatmine on tasuta. See leht on eraldi saatmise test GitHub Pagesis.</p>
 <p class="note">Päring ei ole tellimus ega maksekohustus. Koostöö tingimused ja arveldamine kinnitatakse enne alustamist täiskasvanud vastutajaga. Alaealistele sobimatut reklaami ei võeta vastu.</p>
-<div class="formwrap"><form name="nightly-reklaam" method="POST" action="https://formsubmit.co/ajax/tarbejakob@gmail.com">
-<input type="hidden" name="_subject" value="NIGHTLY – uus reklaamipäring"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="Hinnanguline koguhind" id="koguhindSaatmine"><input type="hidden" name="Kestus tekstina" id="kestusSaatmine">
+<div class="formwrap"><form name="nightly-reklaam" method="POST" action="https://formsubmit.co/tarbejakob@gmail.com">
+<input type="hidden" name="_subject" value="NIGHTLY – uus reklaamipäring">
+<input type="hidden" name="_autoresponse" value="Tere! Täname, et tundsid huvi NIGHTLY reklaamivõimaluste vastu! Oleme sinu päringu kätte saanud. Vaatame sinu soovi üle ja võtame sinuga esimesel võimalusel ühendust, et täpsustada reklaami tingimused. Parimate soovidega, NIGHTLY meeskond – YOUR CITY. YOUR NIGHT.">
+<input type="hidden" name="_next" value="https://nightly-estonia.github.io/nightly/aitah.html"><input type="hidden" name="_captcha" value="true"><input type="hidden" name="Hinnanguline koguhind" id="koguhindSaatmine"><input type="hidden" name="Kestus tekstina" id="kestusSaatmine">
 <p hidden><label>Jäta see väli tühjaks <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
 <div class="field"><label for="eesnimi">Eesnimi *</label><input id="eesnimi" name="eesnimi" maxlength="80" required autocomplete="given-name"></div>
 <div class="field"><label for="perekonnanimi">Perekonnanimi *</label><input id="perekonnanimi" name="perekonnanimi" maxlength="80" required autocomplete="family-name"></div>
@@ -42,7 +44,7 @@ footer{border-top:1px solid #3c332b;margin-top:45px;padding:22px 0;color:#988d7e
 <div class="field wide" id="omaKestusVali" hidden><label for="omaKestus">Oma valik: arv *</label><input id="omaKestus" name="oma_kestus_arv" type="number" min="1" max="3650" step="1" placeholder="Näiteks 3"><select id="omaKestusYhik" name="oma_kestuse_yhik"><option value="päeva">päeva</option><option value="nädalat">nädalat</option><option value="kuud">kuud</option></select></div>
 <div class="field wide fine" id="hinnaKokkuvote" aria-live="polite">Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.</div>
 <div class="field wide"><label for="kirjeldus">Miks soovid NIGHTLYs reklaami? *</label><textarea id="kirjeldus" name="kirjeldus" maxlength="2000" required placeholder="Kirjelda oma äri või üritust, millist reklaami soovid ja miks seda vajad."></textarea></div>
-<div class="field wide fine">Päring edastatakse FormSubmiti kaudu aadressile tarbejakob@gmail.com. Esimene saatmine võib vajada saaja e-postis kinnitamist. Päevade ja nädalate hind on arvutatud 30-päevase kuu alusel. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
+<div class="field wide fine">Päring edastatakse FormSubmiti kaudu aadressile tarbejakob@gmail.com. Enne saatmist võib avaneda robotikontroll. Pärast edukat saatmist saadab FormSubmit kliendile automaatse kinnituskirja. Päevade ja nädalate hind on arvutatud 30-päevase kuu alusel. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
 <button class="submit wide" id="sendRequest" type="submit">Saada päring</button><div class="field wide" id="sendStatus" role="status" aria-live="polite" hidden></div>
 </form></div>
 <footer>© NIGHTLY · YOUR CITY. YOUR NIGHT.</footer>
@@ -89,52 +91,5 @@ if(Object.prototype.hasOwnProperty.call(values,q))pakett.value=values[q];
 update();
 })();
 </script>
-<script>
-(function(){
-const form=document.querySelector('form[name="nightly-reklaam"]');
-if(!form)return;
-const button=document.getElementById('sendRequest');
-const status=document.getElementById('sendStatus');
-let sending=false;
-form.addEventListener('submit',async function(event){
- if(event.defaultPrevented)return;
- event.preventDefault();
- if(sending)return;
- sending=true;button.disabled=true;button.textContent='Päringut saadetakse…';
- status.hidden=false;status.className='field wide';status.textContent='Saadan päringut…';
- try{
-  const payload=Object.fromEntries(new FormData(form).entries());
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),10000);
-  let response,result;
-  try{
-   response=await fetch('https://formsubmit.co/ajax/tarbejakob@gmail.com',{
-    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify(payload),signal:controller.signal
-   });
-   result=await response.json();
-  }finally{clearTimeout(timeout);}
-  if(!response.ok||!(result.success===true||result.success==='true'))throw new Error(result.message||'Saatmise kinnitust ei saadud');
-  form.reset();
-  document.getElementById('kestus').dispatchEvent(new Event('change'));
-  status.className='field wide success';
-  status.textContent='Päring on saadetud! Teiega võetakse varsti ühendust.';
-  button.textContent='Päring saadetud';
- }catch(error){
-  status.className='field wide error';
-  status.textContent=error && error.name==='AbortError'?'Saatmine võttis üle 10 sekundi. Me ei saanud kinnitust, kas päring jõudis kohale. Kontrolli enne uuesti saatmist oma e-posti või kasuta allolevat varuvarianti. ':'Automaatne saatmine ei õnnestunud: '+(error && error.message ? error.message : 'ühenduse või teenuse viga')+'. ';
-  const fallback=document.createElement('button');
-  fallback.type='button';
-  fallback.textContent='Saada tavalisel viisil';
-  fallback.style.cssText='display:block;margin-top:12px;padding:12px 16px;border:1px solid #e3c17b;border-radius:8px;background:#e3c17b;color:#17120c;font-weight:800;cursor:pointer;';
-  fallback.addEventListener('click',function(){
-   form.action='https://formsubmit.co/tarbejakob@gmail.com';
-   form.submit();
-  });
-  status.appendChild(fallback);
-  button.disabled=false;button.textContent='Proovi uuesti';sending=false;
- }
-});
-})();
-</script>
+
 </body></html>
