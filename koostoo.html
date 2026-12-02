@@ -48,13 +48,14 @@ textarea{min-height:120px;resize:vertical}.submit{background:var(--gold);border:
 <form name="nightly-reklaam" method="POST" action="/koostoo-aitah.html" data-netlify="true" netlify-honeypot="robot-valja">
 <input type="hidden" name="form-name" value="nightly-reklaam">
 <p hidden><label>Jäta see väli tühjaks <input name="robot-valja"></label></p>
-<div class="field"><label for="ettevote">Ettevõte / korraldaja *</label><input id="ettevote" name="ettevote" maxlength="120" required autocomplete="organization"></div>
-<div class="field"><label for="kontakt">Kontaktisiku nimi *</label><input id="kontakt" name="kontakt" maxlength="100" required autocomplete="name"></div>
-<div class="field wide"><label for="email">Tööalane e-posti aadress *</label><input id="email" name="email" type="email" maxlength="180" required autocomplete="email"></div>
+<div class="field"><label for="eesnimi">Eesnimi *</label><input id="eesnimi" name="eesnimi" maxlength="80" required autocomplete="given-name"></div>
+<div class="field"><label for="perekonnanimi">Perekonnanimi *</label><input id="perekonnanimi" name="perekonnanimi" maxlength="80" required autocomplete="family-name"></div>
+<div class="field wide"><label for="email">Sinu Gmaili aadress *</label><input id="email" name="email" type="email" maxlength="180" required autocomplete="email" placeholder="nimi@gmail.com" pattern="[a-zA-Z0-9._%+\\-]+@gmail\\.com" title="Sisesta Gmaili aadress lõpuga @gmail.com"></div>
+<div class="field wide"><label for="ettevote">Sinu äri, ettevõte või ürituse korraldaja *</label><input id="ettevote" name="ettevote" maxlength="120" required autocomplete="organization" placeholder="Äri või ürituse nimi"></div>
 <div class="field wide"><label for="pakett">Milline pakett huvitab? *</label><select id="pakett" name="pakett" required><option value="" selected disabled>Vali pakett</option><option>Esiletõstmine – 20 €/kuu</option><option>Bänner – 35 €/kuu</option><option>Üritus ja Instagram – 50 €/kuu</option><option>Soovin teistsugust pakkumist</option></select></div>
-<div class="field wide"><label for="kirjeldus">Üritus või koostööidee *</label><textarea id="kirjeldus" name="kirjeldus" maxlength="1500" required placeholder="Kirjelda lühidalt üritust, kuupäeva ja koostöösoovi."></textarea></div>
-<div class="field wide fine">Vormi andmeid kasutatakse ainult sinu koostööpäringu läbivaatamiseks ja sellele vastamiseks ning need salvestatakse Netlify vormiteenusesse. Ära saada isiku- või makseandmeid, mida päringuks vaja pole.</div>
-<button class="submit wide" type="submit">Saada koostöösoov</button>
+<div class="field wide"><label for="kirjeldus">Miks soovid NIGHTLYs reklaami? *</label><textarea id="kirjeldus" name="kirjeldus" maxlength="2000" required placeholder="Kirjelda oma äri või üritust, millist reklaami soovid ja miks seda vajad."></textarea></div>
+<div class="field wide fine">Päringu andmeid kasutatakse ainult sinu koostöösoovi läbivaatamiseks ja sellele vastamiseks. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
+<button class="submit wide" type="submit">Saada reklaamipäring</button>
 </form>
 </div>
 <footer>© NIGHTLY • YOUR CITY. YOUR NIGHT. • Reklaami pakkumised vajavad eelnevat kinnitamist.</footer>
