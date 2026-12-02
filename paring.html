@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Saada NIGHTLY reklaamipäring Tallinna ürituse esiletõstmiseks, reklaambänneri või Instagrami koostöö jaoks.">
+<title>Reklaamipäring | NIGHTLY</title>
+<style>
+:root{color-scheme:dark;--gold:#e3c17b;--muted:#a9a39a}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 8%,#62462040,transparent 36%),#09090b;color:#f4efe6;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px max(22px,calc((100vw - 760px)/2));border-bottom:1px solid #332a21}
+.brand{font-size:23px;font-weight:900;letter-spacing:.22em;text-decoration:none;color:var(--gold)}.brand span{color:white}.back{color:#cbbfa8;font-size:13px;text-decoration:none}
+main{width:min(760px,calc(100% - 36px));margin:48px auto 76px}.eyebrow{font-size:12px;letter-spacing:.23em;color:var(--gold);font-weight:800}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.04;letter-spacing:-.05em;margin:15px 0}h1 em{font-style:normal;color:var(--gold)}
+.lead{color:#c5b9aa;line-height:1.7;margin-bottom:26px}
+.formwrap{padding:30px;background:#171619;border:1px solid #51412d;border-radius:20px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:7px}.wide{grid-column:1/-1}
+label{color:#d8cab8;font-size:13px;font-weight:650}input,select,textarea{font:inherit;width:100%;padding:12px;color:#f5f0e9;background:#252326;border:1px solid #66533c;border-radius:10px;outline-offset:3px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold)}textarea{min-height:120px;resize:vertical}
+.submit{background:var(--gold);border:0;border-radius:10px;color:#19130c;padding:15px 20px;font-weight:850;font-size:15px;cursor:pointer}
+.fine{color:#a7a097;font-size:12px;line-height:1.65}.note{font-size:13px;line-height:1.7;color:#c9bba8;margin-bottom:20px}
+footer{border-top:1px solid #3c332b;margin-top:45px;padding:22px 0;color:#988d7e;font-size:12px}
+@media(max-width:650px){form{grid-template-columns:1fr}.formwrap{padding:20px}header{padding:18px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">NIGHTLY<span>.</span></a><a href="/koostoo.html" class="back">← Reklaamipaketid</a></header>
+<main><div class="eyebrow">NIGHTLY · TALLINN</div><h1>Saada <em>reklaamipäring.</em></h1>
+<p class="lead">Vali reklaamipakett ning kirjelda oma üritust. Vastame sinu koostöösoovile eraldi. Päringu saatmine on tasuta.</p>
+<p class="note">Päring ei ole tellimus ega maksekohustus. Koostöö tingimused ja arveldamine kinnitatakse enne alustamist täiskasvanud vastutajaga. Alaealistele sobimatut reklaami ei võeta vastu.</p>
+<div class="formwrap"><form name="nightly-reklaam" method="POST" action="/koostoo-aitah.html" data-netlify="true" netlify-honeypot="robot-valja">
+<input type="hidden" name="form-name" value="nightly-reklaam">
+<p hidden><label>Jäta see väli tühjaks <input name="robot-valja"></label></p>
+<div class="field"><label for="eesnimi">Eesnimi *</label><input id="eesnimi" name="eesnimi" maxlength="80" required autocomplete="given-name"></div>
+<div class="field"><label for="perekonnanimi">Perekonnanimi *</label><input id="perekonnanimi" name="perekonnanimi" maxlength="80" required autocomplete="family-name"></div>
+<div class="field wide"><label for="email">Sinu Gmaili aadress *</label><input id="email" name="email" type="email" maxlength="180" required autocomplete="email" placeholder="nimi@gmail.com" pattern=".+@gmail[.]com" title="Sisesta Gmaili aadress lõpuga @gmail.com"></div>
+<div class="field wide"><label for="ettevote">Sinu äri, ettevõte või ürituse korraldaja *</label><input id="ettevote" name="ettevote" maxlength="120" required autocomplete="organization" placeholder="Äri või ürituse nimi"></div>
+<div class="field wide"><label for="pakett">Milline pakett huvitab? *</label><select id="pakett" name="pakett" required><option value="" selected disabled>Vali pakett</option><option>Esiletõstmine – 20 €/kuu</option><option>Bänner – 35 €/kuu</option><option>Üritus ja Instagram – 50 €/kuu</option><option>Soovin teistsugust pakkumist</option></select></div>
+<div class="field wide"><label for="kirjeldus">Miks soovid NIGHTLYs reklaami? *</label><textarea id="kirjeldus" name="kirjeldus" maxlength="2000" required placeholder="Kirjelda oma äri või üritust, millist reklaami soovid ja miks seda vajad."></textarea></div>
+<div class="field wide fine">Päringu andmeid kasutatakse ainult sinu koostöösoovi läbivaatamiseks ja sellele vastamiseks. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
+<button class="submit wide" type="submit">Saada reklaamipäring</button>
+</form></div>
+<footer>© NIGHTLY · YOUR CITY. YOUR NIGHT.</footer>
+</main>
+<script>
+const params=new URLSearchParams(location.search);
+const selected=params.get('pakett');
+const options={'esiletostmine':'Esiletõstmine – 20 €/kuu','banner':'Bänner – 35 €/kuu','instagram':'Üritus ja Instagram – 50 €/kuu'};
+if(Object.prototype.hasOwnProperty.call(options,selected)){document.getElementById('pakett').value=options[selected];}
+</script>
+</body></html>
