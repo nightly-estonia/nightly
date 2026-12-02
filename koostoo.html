@@ -38,53 +38,79 @@ textarea{min-height:120px;resize:vertical}.submit{background:var(--gold);border:
 <h1>Sinu üritus. <em>Rohkem nähtavust.</em></h1>
 <p class="lead">NIGHTLY koondab Tallinna kontserte, DJ-õhtuid ja üritusi ühte kohta. Korraldajad saavad küsida pakkumist ürituse esiletõstmiseks. Esiletõstetud sisu märgistatakse selgelt reklaamina.</p>
 <div class="packages">
- <article class="plan"><div class="tag">Stardipakett</div><h2>Ürituse esiletõstmine</h2><div class="price">20 € <span class="period">/ kuu</span></div><p>Ühe vanusele sobiva ürituse reklaamesiletõstmine kokkulepitud ajaks.</p><a href="./index.html?pakett=esiletostmine" class="button">Küsi pakkumist</a></article>
- <article class="plan"><div class="tag">Populaarne</div><h2>Reklaamibänner</h2><div class="price">35 € <span class="period">/ kuu</span></div><p>Reklaambänner NIGHTLY lehel. Asukoht ja materjalid lepitakse eelnevalt kokku.</p><a href="./index.html?pakett=banner" class="button">Küsi pakkumist</a></article>
- <article class="plan"><div class="tag">Koostöö</div><h2>Üritus + Instagram</h2><div class="price">50 € <span class="period">/ kuu</span></div><p>Ürituse esiletõstmine koos sobiva NIGHTLY sotsiaalmeedia koostööga.</p><a href="./index.html?pakett=instagram" class="button">Küsi pakkumist</a></article>
+ <article class="plan"><div class="tag">Stardipakett</div><h2>Ürituse esiletõstmine</h2><div class="price">20 € <span class="period">/ kuu</span></div><p>Ühe vanusele sobiva ürituse reklaamesiletõstmine kokkulepitud ajaks.</p><a href="#tellimine" data-select-package="Esiletõstmine – 20 €/kuu" class="button">Küsi pakkumist</a></article>
+ <article class="plan"><div class="tag">Populaarne</div><h2>Reklaamibänner</h2><div class="price">35 € <span class="period">/ kuu</span></div><p>Reklaambänner NIGHTLY lehel. Asukoht ja materjalid lepitakse eelnevalt kokku.</p><a href="#tellimine" data-select-package="Bänner – 35 €/kuu" class="button">Küsi pakkumist</a></article>
+ <article class="plan"><div class="tag">Koostöö</div><h2>Üritus + Instagram</h2><div class="price">50 € <span class="period">/ kuu</span></div><p>Ürituse esiletõstmine koos sobiva NIGHTLY sotsiaalmeedia koostööga.</p><a href="#tellimine" data-select-package="Üritus ja Instagram – 50 €/kuu" class="button">Küsi pakkumist</a></article>
 </div>
 <h2 class="section" id="tellimine">Saada koostöösoov</h2>
 <p class="note"><strong>Praegu on avatud ainult päringud.</strong> Ühegi nupu vajutamine ei võta raha ega käivita tellimust. Hinnad on esialgsed näidispakkumised; tingimused ja arveldamine kinnitatakse koos täiskasvanud vastutajaga enne koostööd. Alkoholile, hasartmängudele või muule alaealistele sobimatule reklaamile pakkumisi ei võeta.</p>
 <div class="formwrap">
-<form name="nightly-reklaam" method="POST" action="/koostoo-aitah.html" data-netlify="true" netlify-honeypot="robot-valja">
-<input type="hidden" name="form-name" value="nightly-reklaam">
-<p hidden><label>Jäta see väli tühjaks <input name="robot-valja"></label></p>
+<form name="nightly-reklaam" method="POST" action="https://formsubmit.co/tarbejakob@gmail.com">
+<input type="hidden" name="_subject" value="NIGHTLY – uus reklaamipäring"><input type="hidden" name="_captcha" value="true"><input type="hidden" name="Hinnanguline koguhind" id="koguhindSaatmine"><input type="hidden" name="Kestus tekstina" id="kestusSaatmine">
+<p hidden><label>Jäta see väli tühjaks <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
 <div class="field"><label for="eesnimi">Eesnimi *</label><input id="eesnimi" name="eesnimi" maxlength="80" required autocomplete="given-name"></div>
 <div class="field"><label for="perekonnanimi">Perekonnanimi *</label><input id="perekonnanimi" name="perekonnanimi" maxlength="80" required autocomplete="family-name"></div>
 <div class="field wide"><label for="email">Sinu Gmaili aadress *</label><input id="email" name="email" type="email" maxlength="180" required autocomplete="email" placeholder="nimi@gmail.com" pattern=".+@gmail[.]com" title="Sisesta Gmaili aadress lõpuga @gmail.com"></div>
 <div class="field wide"><label for="ettevote">Sinu äri, ettevõte või ürituse korraldaja *</label><input id="ettevote" name="ettevote" maxlength="120" required autocomplete="organization" placeholder="Äri või ürituse nimi"></div>
 <div class="field wide"><label for="pakett">Milline pakett huvitab? *</label><select id="pakett" name="pakett" required><option value="" selected disabled>Vali pakett</option><option>Esiletõstmine – 20 €/kuu</option><option>Bänner – 35 €/kuu</option><option>Üritus ja Instagram – 50 €/kuu</option><option>Soovin teistsugust pakkumist</option></select></div>
-<div class="field wide"><label for="kestus">Kui pikaks ajaks soovid reklaami? *</label><select id="kestus" name="kestus" required><option value="" selected disabled>Vali reklaami kestus</option><option value="1 kuu">1 kuu</option><option value="6 kuud">6 kuud</option><option value="12 kuud">1 aasta (12 kuud)</option><option value="Oma valik">Oma valik</option></select></div>
-<div class="field wide" id="omaKestusVali" hidden><label for="omaKestus">Oma valik: kuude arv *</label><input id="omaKestus" name="oma_kestus_kuudes" type="number" min="1" max="120" step="1" placeholder="Näiteks 3"></div>
+<div class="field wide"><label for="kestus">Kui pikaks ajaks soovid reklaami? *</label><select id="kestus" name="kestus" required><option value="" selected disabled>Vali reklaami kestus</option><option value="1 päev">1 päev</option><option value="1 nädal">1 nädal</option><option value="2 nädalat">2 nädalat</option><option value="1 kuu">1 kuu</option><option value="6 kuud">6 kuud</option><option value="12 kuud">1 aasta (12 kuud)</option><option value="Oma valik">Oma valik</option></select></div>
+<div class="field wide" id="omaKestusVali" hidden><label for="omaKestus">Oma valik: arv *</label><input id="omaKestus" name="oma_kestus_arv" type="number" min="1" max="3650" step="1" placeholder="Näiteks 3"><select id="omaKestusYhik" name="oma_kestuse_yhik"><option value="päeva">päeva</option><option value="nädalat">nädalat</option><option value="kuud">kuud</option></select></div>
 <div class="field wide fine" id="hinnaKokkuvote" aria-live="polite">Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.</div>
 <div class="field wide"><label for="kirjeldus">Miks soovid NIGHTLYs reklaami? *</label><textarea id="kirjeldus" name="kirjeldus" maxlength="2000" required placeholder="Kirjelda oma äri või üritust, millist reklaami soovid ja miks seda vajad."></textarea></div>
-<div class="field wide fine">Päringu andmeid kasutatakse ainult sinu koostöösoovi läbivaatamiseks ja sellele vastamiseks. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
-<button class="submit wide" type="submit">Saada reklaamipäring</button>
+<div class="field wide fine">Päring edastatakse FormSubmiti kaudu aadressile tarbejakob@gmail.com. Esimene saatmine võib vajada saaja e-postis kinnitamist. Päevade ja nädalate hind on arvutatud 30-päevase kuu alusel. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
+<button class="submit wide" type="submit">Saada päring</button>
 </form>
 </div>
 <footer>© NIGHTLY • YOUR CITY. YOUR NIGHT. • Reklaami pakkumised vajavad eelnevat kinnitamist.</footer>
 </main>
 <script>
-document.querySelectorAll('[data-package]').forEach(link=>link.addEventListener('click',()=>{
- const name=link.dataset.package;
- const select=document.getElementById('pakett');
- for(const option of select.options){if(option.textContent.startsWith(name)){select.value=option.value;break}}
-}));
+(function(){
+const form=document.querySelector('form'),pakett=document.getElementById('pakett'),kestus=document.getElementById('kestus'),own=document.getElementById('omaKestusVali'),arv=document.getElementById('omaKestus'),yhik=document.getElementById('omaKestusYhik'),info=document.getElementById('hinnaKokkuvote');
+const monthly={'Esiletõstmine – 20 €/kuu':20,'Bänner – 35 €/kuu':35,'Üritus ja Instagram – 50 €/kuu':50};
+function duration(){
+switch(kestus.value){
+ case '1 päev':return {d:1,name:'1 päev'};
+ case '1 nädal':return {d:7,name:'1 nädal'};
+ case '2 nädalat':return {d:14,name:'2 nädalat'};
+ case '1 kuu':return {d:30,name:'1 kuu'};
+ case '6 kuud':return {d:180,name:'6 kuud'};
+ case '12 kuud':return {d:360,name:'12 kuud'};
+ case 'Oma valik':{
+ const n=Number(arv.value);
+ if(!Number.isInteger(n)||n<1||n>3650)return null;
+ const multiplier={'päeva':1,'nädalat':7,'kuud':30}[yhik.value];
+ return {d:n*multiplier,name:n+' '+yhik.value};}
+ default:return null;
+}
+}
+function update(){
+const isOwn=kestus.value==='Oma valik';
+own.hidden=!isOwn;own.style.display=isOwn?'flex':'none';arv.required=isOwn;arv.disabled=!isOwn;yhik.disabled=!isOwn;
+const term=duration(),rate=monthly[pakett.value];
+const total=term&&rate?Number((rate*term.d/30).toFixed(2)):null;
+const formatter=new Intl.NumberFormat('et-EE',{style:'currency',currency:'EUR'});
+info.textContent=total!==null?'Hinnanguline koguhind: '+formatter.format(total)+' ('+term.name+'). Lõplikud tingimused kinnitatakse eraldi.':'Vali pakett ja kestus, et näha hinnangulist koguhinda.';
+return {term,total};
+}
+[pakett,kestus,arv,yhik].forEach(el=>{el.addEventListener('change',update);el.addEventListener('input',update)});
+form.addEventListener('submit',function(e){
+ const state=update();
+ if(state.total===null){e.preventDefault();return;}
+ document.getElementById('koguhindSaatmine').value=state.total.toFixed(2)+' EUR';
+ document.getElementById('kestusSaatmine').value=state.term.name;
+});
+const q=new URLSearchParams(location.search).get('pakett');
+const values={esiletostmine:'Esiletõstmine – 20 €/kuu',banner:'Bänner – 35 €/kuu',instagram:'Üritus ja Instagram – 50 €/kuu'};
+if(Object.prototype.hasOwnProperty.call(values,q))pakett.value=values[q];
+update();
+})();
 </script>
 <script>
-(function(){
-const pakett=document.getElementById('pakett'), kestus=document.getElementById('kestus'), custom=document.getElementById('omaKestusVali'), kuud=document.getElementById('omaKestus'), total=document.getElementById('hinnaKokkuvote');
-const rates={'Esiletõstmine – 20 €/kuu':20,'Bänner – 35 €/kuu':35,'Üritus ja Instagram – 50 €/kuu':50};
-function update(){
-const own=kestus.value==='Oma valik';
-custom.hidden=!own;custom.style.display=own?'flex':'none';kuud.required=own;kuud.disabled=!own;
-const months=own?Number(kuud.value):({'1 kuu':1,'6 kuud':6,'12 kuud':12})[kestus.value];
-const rate=rates[pakett.value];
-total.textContent=rate&&Number.isInteger(months)&&months>0&&months<=120
-?'Hinnanguline koguhind: '+(rate*months)+' € ('+rate+' €/kuu × '+months+' kuud). Lõplikud tingimused kinnitatakse eraldi.'
-:'Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.';
-}
-pakett.addEventListener('change',update);kestus.addEventListener('change',update);kuud.addEventListener('input',update);update();
-})();
+document.querySelectorAll('[data-select-package]').forEach(a=>a.addEventListener('click',()=>{
+  const pkg=document.getElementById('pakett');
+  pkg.value=a.dataset.selectPackage;
+  pkg.dispatchEvent(new Event('change'));
+}));
 </script>
 </body>
 </html>
