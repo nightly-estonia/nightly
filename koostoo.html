@@ -53,6 +53,9 @@ textarea{min-height:120px;resize:vertical}.submit{background:var(--gold);border:
 <div class="field wide"><label for="email">Sinu Gmaili aadress *</label><input id="email" name="email" type="email" maxlength="180" required autocomplete="email" placeholder="nimi@gmail.com" pattern=".+@gmail[.]com" title="Sisesta Gmaili aadress lõpuga @gmail.com"></div>
 <div class="field wide"><label for="ettevote">Sinu äri, ettevõte või ürituse korraldaja *</label><input id="ettevote" name="ettevote" maxlength="120" required autocomplete="organization" placeholder="Äri või ürituse nimi"></div>
 <div class="field wide"><label for="pakett">Milline pakett huvitab? *</label><select id="pakett" name="pakett" required><option value="" selected disabled>Vali pakett</option><option>Esiletõstmine – 20 €/kuu</option><option>Bänner – 35 €/kuu</option><option>Üritus ja Instagram – 50 €/kuu</option><option>Soovin teistsugust pakkumist</option></select></div>
+<div class="field wide"><label for="kestus">Kui pikaks ajaks soovid reklaami? *</label><select id="kestus" name="kestus" required><option value="" selected disabled>Vali reklaami kestus</option><option value="1 kuu">1 kuu</option><option value="6 kuud">6 kuud</option><option value="12 kuud">1 aasta (12 kuud)</option><option value="Oma valik">Oma valik</option></select></div>
+<div class="field wide" id="omaKestusVali" hidden><label for="omaKestus">Oma valik: kuude arv *</label><input id="omaKestus" name="oma_kestus_kuudes" type="number" min="1" max="120" step="1" placeholder="Näiteks 3"></div>
+<div class="field wide fine" id="hinnaKokkuvote" aria-live="polite">Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.</div>
 <div class="field wide"><label for="kirjeldus">Miks soovid NIGHTLYs reklaami? *</label><textarea id="kirjeldus" name="kirjeldus" maxlength="2000" required placeholder="Kirjelda oma äri või üritust, millist reklaami soovid ja miks seda vajad."></textarea></div>
 <div class="field wide fine">Päringu andmeid kasutatakse ainult sinu koostöösoovi läbivaatamiseks ja sellele vastamiseks. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
 <button class="submit wide" type="submit">Saada reklaamipäring</button>
@@ -66,6 +69,22 @@ document.querySelectorAll('[data-package]').forEach(link=>link.addEventListener(
  const select=document.getElementById('pakett');
  for(const option of select.options){if(option.textContent.startsWith(name)){select.value=option.value;break}}
 }));
+</script>
+<script>
+(function(){
+const pakett=document.getElementById('pakett'), kestus=document.getElementById('kestus'), custom=document.getElementById('omaKestusVali'), kuud=document.getElementById('omaKestus'), total=document.getElementById('hinnaKokkuvote');
+const rates={'Esiletõstmine – 20 €/kuu':20,'Bänner – 35 €/kuu':35,'Üritus ja Instagram – 50 €/kuu':50};
+function update(){
+const own=kestus.value==='Oma valik';
+custom.hidden=!own;custom.style.display=own?'flex':'none';kuud.required=own;kuud.disabled=!own;
+const months=own?Number(kuud.value):({'1 kuu':1,'6 kuud':6,'12 kuud':12})[kestus.value];
+const rate=rates[pakett.value];
+total.textContent=rate&&Number.isInteger(months)&&months>0&&months<=120
+?'Hinnanguline koguhind: '+(rate*months)+' € ('+rate+' €/kuu × '+months+' kuud). Lõplikud tingimused kinnitatakse eraldi.'
+:'Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.';
+}
+pakett.addEventListener('change',update);kestus.addEventListener('change',update);kuud.addEventListener('input',update);update();
+})();
 </script>
 </body>
 </html>
