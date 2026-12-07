@@ -106,9 +106,26 @@ header .nav a{padding:10px 2px;cursor:pointer}
 .lab-notice{margin:12px 0;color:#e3c17b;font-size:13px;min-height:20px;line-height:1.55}
 .lab-small-note{font-size:12px;color:#b1a595;line-height:1.6}
 @media(max-width:600px){}
+</style><style>
+.nightly-service{scroll-margin-top:135px}
+.nightly-service-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0 8px}
+.nightly-service-form label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:12px;color:#d4be95;font-weight:650}
+.nightly-service-form input,.nightly-service-form select,.nightly-service-form textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #665138;border-radius:10px;background:#100f12;color:#f5ebd9;padding:12px;font:inherit;font-size:14px}
+.nightly-service-form input:focus-visible,.nightly-service-form select:focus-visible,.nightly-service-form textarea:focus-visible,.nightly-faq summary:focus-visible{outline:2px solid #e3c17b;outline-offset:2px}
+.nightly-form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.nightly-form-status{color:#e3c17b;font-size:13px;line-height:1.55;min-height:18px}
+.nightly-faq{display:grid;gap:10px;margin-top:18px}
+.nightly-faq details{border:1px solid #493b2b;border-radius:11px;background:#171517;padding:14px}
+.nightly-faq summary{cursor:pointer;font-size:14px;font-weight:700;color:#e3c17b}
+.nightly-faq details p{color:#c4bcb0;font-size:13px;line-height:1.65;margin:10px 0 0}
+.nightly-link{color:#e3c17b;text-decoration:underline}
+.nightly-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:19px 0}
+.nightly-stats-grid .lab-mini strong{font-size:clamp(22px,3vw,34px);color:#e3c17b;margin-top:12px}
+@media(max-width:680px){.nightly-service-form,.nightly-stats-grid{grid-template-columns:1fr 1fr}.nightly-service-form label[style*="grid-column"]{grid-column:1/-1}}
+@media(max-width:440px){.nightly-service-form,.nightly-stats-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
-<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#lisa-uritus">Lisa üritus</a><a href="#abi">Abi</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
 <div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
@@ -171,6 +188,79 @@ header .nav a{padding:10px 2px;cursor:pointer}
     <p class="lab-hint" style="margin-top:12px">Oled ürituse korraldaja või soovid meiega koostööd teha? <a href="./koostoo.html" style="color:#e3c17b;text-decoration:underline">Vaata koostöövõimalusi</a>.</p>
   </div>
   <p class="lab-small-note" style="margin-top:16px">NIGHTLY on ürituste avastamise keskkond. Ürituste toimumise, piletite ja tingimuste lõplikku infot kontrolli alati korraldaja lehelt.</p>
+</section>
+
+<section id="lisa-uritus" class="lab-panel nightly-service" aria-labelledby="n-add-heading">
+ <div class="eyebrow">KORRALDAJATELE · NIGHTLY</div>
+ <h2 class="lab-title" id="n-add-heading">🎟 LISA OMA <span>ÜRITUS</span></h2>
+ <p class="lab-hint">Korraldad Tallinnas kontserti, DJ-õhtut, festivali või ööklubiüritust? Saada meile oma ürituse andmed. Eelvaates saab ette valmistada e-kirja — automaatset serverisse saatmist GitHub Pages veel ei toeta.</p>
+ <form id="nightlyAddEvent" class="nightly-service-form">
+  <label>Ürituse nimi *<input name="name" required maxlength="120" placeholder="Näiteks: Friday Night DJ"></label>
+  <label>Kuupäev *<input name="date" type="date" required></label>
+  <label>Algusaeg<input name="time" type="time"></label>
+  <label>Asukoht *<input name="venue" required maxlength="120" placeholder="Klubi, kontserdipaik…"></label>
+  <label>Korraldaja e-post *<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="nimi@ettevote.ee"></label>
+  <label>Ürituse ametlik link *<input name="url" type="url" required pattern="https://.*" placeholder="https://…"></label>
+  <label style="grid-column:1/-1">Lisainfo<textarea name="details" maxlength="1600" rows="3" placeholder="Piletihind, vanusepiirang, kirjeldus…"></textarea></label>
+  <div class="nightly-form-actions"><button type="submit" class="lab-control on">✉ Koosta ürituse e-kiri</button><button type="button" class="lab-control" data-copy-form="nightlyAddEvent">Kopeeri päring</button></div>
+ </form>
+ <p class="nightly-form-status" id="nightlyAddStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="abi" class="lab-panel nightly-service">
+ <div class="eyebrow">ABIKESKUS · NIGHTLY</div><h2 class="lab-title">❓ KORDUMA KIPPUVAD <span>KÜSIMUSED</span></h2>
+ <div class="nightly-faq">
+  <details><summary>Kas NIGHTLY kasutamine on tasuta?</summary><p>Jah, NIGHTLYs ürituste otsimine ja avastamine on tasuta. Üritusele sissepääs või pilet võib olla tasuline.</p></details>
+  <details><summary>Kust ürituste info tuleb?</summary><p>NIGHTLY koondab avalikest ürituseallikatest infot. Andmed võivad muutuda, seepärast kontrolli enne minekut korraldaja ametlikult lehelt kuupäeva, asukohta, vanusepiirangut ja piletihinda.</p></details>
+  <details><summary>Kas NIGHTLY müüb pileteid?</summary><p>Ei. Ürituse juurest liigud piletimüüja või korraldaja lehele, kus kehtivad nende tingimused.</p></details>
+  <details><summary>Kuidas lisada oma üritus?</summary><p>Kasuta jaotist „Lisa oma üritus”. Katseversioonis koostame e-kirja, mille pead oma e-posti rakenduses ise ära saatma.</p></details>
+  <details><summary>Kas kommentaare näevad kõik?</summary><p>Veel mitte. Prooviversiooni kommentaarid ja lemmikud salvestatakse ainult sinu seadme brauserisse. Avalikeks aruteludeks on vaja eraldi serverit ja modereerimist.</p></details>
+  <details><summary>Miks mõni üritus puudub või on vale infoga?</summary><p>Korraldajad võivad infot muuta ning kõik sündmused ei pruugi jõuda meie andmeallikatesse. Saad probleemist teatada alloleva vormiga.</p></details>
+ </div>
+</section>
+<section id="kontakt" class="lab-panel nightly-service">
+ <div class="eyebrow">RÄÄGIME · NIGHTLY</div><h2 class="lab-title">📩 VÕTA MEIEGA <span>ÜHENDUST</span></h2>
+ <p class="lab-hint">On küsimus, idee, koostööpakkumine või soovid midagi parandada? Kirjuta NIGHTLYle.</p>
+ <p class="lab-hint">E-post: <a href="mailto:tarbejakob@gmail.com" class="nightly-link">tarbejakob@gmail.com</a> · <a href="./koostoo.html" class="nightly-link">Koostöövõimalused</a></p>
+ <form id="nightlyContactForm" class="nightly-service-form">
+  <label>Sinu nimi *<input name="name" maxlength="100" required autocomplete="name"></label>
+  <label>E-post *<input name="email" type="email" maxlength="160" required autocomplete="email"></label>
+  <label style="grid-column:1/-1">Sõnum *<textarea name="message" maxlength="2000" rows="4" required placeholder="Kirjuta oma sõnum…"></textarea></label>
+  <div class="nightly-form-actions"><button type="submit" class="lab-control on">✉ Koosta e-kiri</button><button type="button" class="lab-control" data-copy-form="nightlyContactForm">Kopeeri sõnum</button></div>
+ </form>
+ <p class="nightly-form-status" id="nightlyContactStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="teata-veast" class="lab-panel nightly-service">
+ <div class="eyebrow">AITA MEIL PAREMAKS SAADA</div><h2 class="lab-title">🚩 TEATA VIGASEST <span>ÜRITUSEST</span></h2>
+ <p class="lab-hint">Vale kuupäev, piletihind, asukoht või katkine link? Täida vorm ja saada koostatud e-kiri meile.</p>
+ <form id="nightlyReportForm" class="nightly-service-form">
+  <label>Ürituse nimi või link *<input name="event" required maxlength="300" placeholder="Ürituse nimi või https://…"></label>
+  <label>Mis on valesti? *<select name="issue" required><option value="">Vali põhjus</option><option>Vale kuupäev / kellaaeg</option><option>Vale asukoht</option><option>Vale piletihind</option><option>Link ei tööta</option><option>Üritus on tühistatud</option><option>Muu probleem</option></select></label>
+  <label style="grid-column:1/-1">Täpsustus<textarea name="details" maxlength="1500" rows="3" placeholder="Kirjelda probleemi ja võimalusel lisa õige info…"></textarea></label>
+  <label>Sinu e-post (valikuline)<input name="email" type="email" maxlength="160" autocomplete="email"></label>
+  <div class="nightly-form-actions"><button type="submit" class="lab-control on">✉ Koosta veateade</button><button type="button" class="lab-control" data-copy-form="nightlyReportForm">Kopeeri veateade</button></div>
+ </form>
+ <p class="nightly-form-status" id="nightlyReportStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="korraldaja-statistika" class="lab-panel nightly-service">
+ <div class="eyebrow">KORRALDAJALE · KATSEVERSIOON</div><h2 class="lab-title">📊 ÜRITUSTE <span>STATISTIKA</span></h2>
+ <p class="lab-hint">Näidisstatistika näitab ainult <strong>selles brauseris</strong> tehtud tegevusi; need ei ole NIGHTLY kõigi külastajate vaatamised ega klikkide koguarv. Tõelise korraldaja statistika jaoks on vaja serveripoolset mõõtmist.</p>
+ <div class="nightly-stats-grid">
+  <article class="lab-mini"><div class="lab-label">Üritusi andmetes</div><strong id="nStatTotal">—</strong></article>
+  <article class="lab-mini"><div class="lab-label">Selles brauseris avatud detaile</div><strong id="nStatDetails">0</strong></article>
+  <article class="lab-mini"><div class="lab-label">Selle brauseri piletiklike</div><strong id="nStatClicks">0</strong></article>
+  <article class="lab-mini"><div class="lab-label">Selle brauseri lemmikuid</div><strong id="nStatFaves">0</strong></article>
+ </div>
+ <p class="nightly-form-status" id="nStatInfo" role="status">Arvud uuenevad lehte kasutades, kui brauser lubab kohalikku salvestamist.</p>
+</section>
+<section id="privaatsus" class="lab-panel nightly-service">
+ <div class="eyebrow">LÄBIPAISTVUS · NIGHTLY</div><h2 class="lab-title">🔒 PRIVAATSUS<span>TEAVE</span></h2>
+ <p class="lab-hint">See teave kirjeldab NIGHTLY GitHub Pagesi <strong>katseversiooni</strong>. See ei ole veel lõpliku veebilehe õiguslikult kontrollitud privaatsuspoliitika.</p>
+ <div class="nightly-faq">
+  <details open><summary>Milliseid andmeid see katseversioon salvestab?</summary><p>Katseversioon kasutab brauseri kohalikku salvestusruumi lemmikute, kommentaaride ja sinu brauseris toimunud statistikanäitajate jaoks. Teistel külastajatel pole neile andmetele ligipääsu.</p></details>
+  <details><summary>Mis juhtub vormide täitmisel?</summary><p>Ürituse lisamise, kontakti ja veast teatamise vormid koostavad e-kirja sinu e-posti rakendusse või võimaldavad teksti kopeerida. NIGHTLY GitHub Pagesi prooviversioon ei võta neid vormiandmeid ise serveris vastu. E-kirja saatmisel töötleb teavet sinu e-posti teenusepakkuja ja kirja saaja.</p></details>
+  <details><summary>Kas kasutame välisteenuseid?</summary><p>Lehel võib kasutada kaardi- ja ürituseallikate teenuseid ning väliseid piletilinke. Nende avamisel võivad kehtida vastavate teenusepakkujate küpsiste ja andmekaitse tingimused. GitHub Pagesi majutamine võib kaasa tuua tehnilise päringulogimise teenusepakkuja poolt.</p></details>
+  <details><summary>Kuidas andmeid eemaldada?</summary><p>Lemmikute, kommentaaride ja kohaliku statistika eemaldamiseks kustuta selle lehe veebisaidi andmed oma brauseri seadetes. E-kirjaga saadetud andmete kohta kirjuta aadressil <a href="mailto:tarbejakob@gmail.com" class="nightly-link">tarbejakob@gmail.com</a>.</p></details>
+ </div>
 </section>
 </main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
 <div id="detailOverlay" class="detailOverlay" role="dialog" aria-modal="true" aria-label="Ürituse detailid"><div class="detailPanel" id="detailPanel"><button class="closeDetail" id="closeDetail" aria-label="Sulge">×</button><div id="detailContent"></div></div></div>
@@ -391,4 +481,62 @@ function labSuggest(){
 document.querySelectorAll('[data-lab-prompt]').forEach(b=>b.onclick=()=>{$('labWish').value=b.dataset.labPrompt;labSuggest()});
 $('labFind').onclick=labSuggest;$('labWish').addEventListener('keydown',e=>{if(e.key==='Enter')labSuggest()});
 try{labRefreshExtra()}catch(e){console.warn('LAB extras',e)}
-</script></body></html>
+</script>
+<script>
+(function(){
+'use strict';
+const prefix='nightly-preview-local-stats-v1';
+const email='tarbejakob@gmail.com';
+let counts={details:0,tickets:0};
+try {const saved=JSON.parse(localStorage.getItem(prefix)||'{}'); counts={details:Math.max(0,Number(saved.details)||0),tickets:Math.max(0,Number(saved.tickets)||0)};} catch(e){}
+function get(id){return document.getElementById(id);}
+function refreshStats(){
+ get('nStatTotal').textContent=typeof EVENTS!=='undefined'?EVENTS.filter(e=>typeof isNightlifeEvent==='function'?isNightlifeEvent(e):true).length:'—';
+ get('nStatDetails').textContent=counts.details.toLocaleString('et-EE');
+ get('nStatClicks').textContent=counts.tickets.toLocaleString('et-EE');
+ get('nStatFaves').textContent=typeof labSaved!=='undefined'&&Array.isArray(labSaved.favorites)?labSaved.favorites.length.toLocaleString('et-EE'):'—';
+}
+function record(kind){
+ if(!(kind in counts))return;
+ counts[kind]++;
+ try{localStorage.setItem(prefix,JSON.stringify(counts));}catch(e){}
+ refreshStats();
+}
+function formText(form){
+ const values=[...new FormData(form).entries()].filter(([name,value])=>String(value).trim()).map(([name,value])=>name+': '+String(value).trim());
+ return values.join('\n');
+}
+function emailInfo(form){
+ const category=form.id==='nightlyAddEvent'?'Uue ürituse lisamise soov':form.id==='nightlyReportForm'?'Ürituse vea teade':'Kontaktipäring';
+ return {subject:'NIGHTLY – '+category,body:category+'\n\n'+formText(form)+'\n\nSaadetud NIGHTLY katseversiooni kaudu (koostatud kiri).'};
+}
+const statuses={nightlyAddEvent:'nightlyAddStatus',nightlyContactForm:'nightlyContactStatus',nightlyReportForm:'nightlyReportStatus'};
+Object.entries(statuses).forEach(([id,statusId])=>{
+ const form=get(id),status=get(statusId);
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const {subject,body}=emailInfo(form);
+  const link='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  const a=document.createElement('a');a.href=link;document.body.appendChild(a);a.click();a.remove();
+  status.textContent='E-kiri on koostatud. Kontrolli oma e-posti rakendust ja vajuta seal „Saada”. NIGHTLY ei ole sõnumit automaatselt saatnud.';
+ });
+ form.querySelector('[data-copy-form]').addEventListener('click',async()=>{
+  if(!form.reportValidity())return;
+  const {subject,body}=emailInfo(form),copy=subject+'\n\n'+body+'\n\nSaaja: '+email;
+  try{await navigator.clipboard.writeText(copy);status.textContent='Päringu tekst kopeeritud. Saada see e-kirjaga aadressile '+email+'.';}
+  catch(e){window.prompt('Kopeeri päringu tekst:',copy);status.textContent='Kopeeri tekst ja saada see ise e-kirjaga.';}
+ });
+});
+document.addEventListener('click',ev=>{
+ if(ev.target.closest('[data-detail]'))record('details');
+ const a=ev.target.closest('a[href]');
+ if(!a)return;
+ const href=a.getAttribute('href')||'';
+ if(/^https:\/\//.test(href)&&(/fienta|pilet|ticket|eventbrite/i.test(href)||a.textContent.toLowerCase().includes('pilet')))record('tickets');
+});
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-lab-fav]'))setTimeout(refreshStats,0);});
+refreshStats();
+})();
+</script>
+</body></html>
