@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NIGHTLY">
+<link rel="manifest" href="./nightly-preview.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./nightly-preview-icon.svg">
+<link rel="apple-touch-icon" href="./nightly-preview-icon.svg">
 <script>
 (function(){var now=new Date();var month=now.getMonth(),day=now.getDate();if(month===11||(month===0&&day<=6))document.documentElement.classList.add('nightly-christmas');})();
 </script>
@@ -100,9 +106,15 @@ header .nav a{padding:10px 2px;cursor:pointer}
 .lab-empty{color:var(--muted);border:1px dashed #514335;border-radius:10px;padding:18px;font-size:13px}
 @media(max-width:850px){.lab-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lab-cols,.lab-columns2{grid-template-columns:1fr}.lab-panel{padding:17px}}
+</style><style>
+#labInstall,#labShare{scroll-margin-top:135px}
+.lab-install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.lab-notice{margin:12px 0;color:#e3c17b;font-size:13px;min-height:20px;line-height:1.55}
+.lab-small-note{font-size:12px;color:#b1a595;line-height:1.6}
+@media(max-width:600px){.lab-install-grid{grid-template-columns:1fr}}
 </style></head>
 <body>
-<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="#labInstall">📱 Äpp</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
 <div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
@@ -137,6 +149,23 @@ header .nav a{padding:10px 2px;cursor:pointer}
 <p id="fbSyncStatus" style="font-size:12px;opacity:.75;margin:12px 0">Tallinna ürituste automaatvoogu laaditakse…</p>
 <section id="allikad" class="sourcesSection"><h2>Ürituste allikad</h2><p>Siit saad avada ürituste ja piletite allikad. Avalike Tallinna ürituste automaatvoog kasutab Viidad andmeallikat. Facebooki link näidatakse ainult siis, kui avalikus kirjes on Facebooki originaallink. See ei ole Facebooki täielik API.</p><div class="more"><a target="_self" rel="noopener noreferrer" href="https://www.facebook.com/events/">Facebook Events ↗</a><a target="_self" rel="noopener noreferrer" href="https://fienta.com/et">Fienta ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.piletilevi.ee">Piletilevi ↗</a><a target="_self" rel="noopener noreferrer" href="https://viidad.ee/tallinn/events">Viidad ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.visittallinn.ee/est/külastaja/mida-teha/sündmused">Visit Tallinn ↗</a></div></section>
 <section id="labStories" class="lab-panel"><div class="eyebrow">NIGHTLY STORIES · EELVAADE</div><h2 class="lab-title">🎬 NIGHTLY <span>STORIES</span></h2><p class="lab-hint">Lühikesed ürituste kaardid. Need ei ole veel videod.</p><div id="labStoryCards" class="lab-cols"></div></section>
+<section id="labShare" class="lab-panel">
+<div class="eyebrow">JAGA OMA ÖÖD · NIGHTLY</div>
+<h2 class="lab-title">👥 KUTSU <span>SÕBRAD KAASA</span></h2>
+<p class="lab-hint">Jaga NIGHTLY eelvaadet või konkreetset üritust telefoni jagamismenüüst. Jagatav ürituselink viib korraldaja lehele.</p>
+<div class="lab-controls">
+<button class="lab-control on" id="labSharePage" type="button">↗ Jaga NIGHTLYt</button>
+<button class="lab-control" id="labCopyPage" type="button">🔗 Kopeeri NIGHTLY link</button>
+</div><div class="lab-notice" id="labShareStatus" role="status" aria-live="polite"></div></section>
+<section id="labInstall" class="lab-panel">
+<div class="eyebrow">NIGHTLY SINU TELEFONIS</div><h2 class="lab-title">📱 NIGHTLY <span>ÄPINA AVAKUVALE</span></h2>
+<p class="lab-hint">Lisa NIGHTLY eelvaate ikoon telefoni avakuvale, et see avaneks eraldi äpilaadses aknas. Vajalik on HTTPS ja toetatud brauser.</p>
+<div class="lab-install-grid">
+<div class="lab-mini"><h3>🍎 iPhone / Safari</h3><p class="lab-small-note">Ava see leht Safaris, vajuta <strong>Jaga</strong> ja vali <strong>Lisa avakuvale</strong>. Kinnita NIGHTLY ikoon.</p></div>
+<div class="lab-mini"><h3>🤖 Android / Chrome</h3><p class="lab-small-note">Vajuta allolevat nuppu või Chrome'i menüüst <strong>Install app / Add to Home screen</strong>, kui brauser seda pakub.</p><button class="lab-control on" id="labInstallButton" type="button" disabled>Kontrollin paigaldamist…</button></div>
+</div><div class="lab-notice" id="labInstallStatus" role="status" aria-live="polite"></div>
+<p class="lab-small-note">See on veebirakendus, mitte App Store'i või Google Play rakendus. Võrguühendus on ürituste uuenduste ja väliste kaartide jaoks vajalik.</p>
+</section>
 <section id="labComments" class="lab-panel"><div class="eyebrow">NIGHTLY COMMUNITY</div><h2 class="lab-title">💬 RÄÄGIME <span>ÖÖST</span></h2><p class="lab-hint">Ühine arutelu ning kommentaarid ürituste kohta. Prooviversioon salvestab kommentaarid ainult sinu brauserisse; teised neid ei näe. Ära lisa isikuandmeid.</p><div class="lab-columns2"><div class="lab-mini"><h3>🌙 Ühine kommentaaride sein</h3><div id="labGeneralList"></div><form class="lab-form" id="labGeneralForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div><div class="lab-mini"><h3>🎟 Ürituse arutelu</h3><select class="lab-input" id="labCommentEvent"><option value="">Vali üritus</option></select><div id="labEventList"></div><form class="lab-form" id="labEventForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div></div></section></main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
 <div id="detailOverlay" class="detailOverlay" role="dialog" aria-modal="true" aria-label="Ürituse detailid"><div class="detailPanel" id="detailPanel"><button class="closeDetail" id="closeDetail" aria-label="Sulge">×</button><div id="detailContent"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -185,7 +214,7 @@ const labIsFree=e=>/^(tasuta|free|0 ?€|€ ?0|from €0|alates 0 ?€)(?:\s|$)
 function filtered(){const term=$('search').value.toLowerCase().trim(),district=$('district').value,day=$('date').value,age=$('age').value;return EVENTS.filter(e=>isNightlifeEvent(e)&&e.date>=today()&&(!term||[e.title,e.venue,e.address,e.district,e.category].join(' ').toLowerCase().includes(term))&&(!district||e.district===district)&&(!selectedCategory||e.category===selectedCategory)&&(!day||e.date===day)&&(!age||(age==='18+'?e.age==='18+':e.age!=='18+'))).filter(e=>(!labFreeOnly||labIsFree(e))&&(!labFavOnly||labSaved.favorites.includes(String(e.id)))).sort((a,b)=>((a.date+' '+(a.time||'99:99')).localeCompare(b.date+' '+(b.time||'99:99'))))}
 function card(e){
 const ticket=e.soldOut?`<a href="${esc(e.url)}" target="_self" rel="noopener noreferrer" class="btn disabled">Välja müüdud ↗</a>`:e.directTicket?`<a href="${esc(e.url)}" target="_self" rel="noopener noreferrer" class="btn gold">Osta piletid ↗</a>`:`<a href="${esc(e.url)}" target="_self" rel="noopener noreferrer" class="btn gold">Ürituse info ↗</a>`;
-return `<article class="event"><div class="eventbody"><div class="eventHeading"><span class="typeLabel">${esc(e.category)}</span><span class="venueLabel">${esc(e.district)}</span></div><div class="when">${esc(formatDate(e.date))} ${e.time?'· '+esc(e.time):''}</div><h3 data-detail="${e.id}" tabindex="0" role="button" aria-label="Vaata ürituse infot">${esc(e.title)}</h3><div class="meta">⌖ ${esc(e.venue)}${e.address?' · '+esc(e.address):''}<br>${e.age==='18+'?'Vanusepiirang 18+':'Vanusepiirang kinnitamata'}</div><div class="foot"><span class="price">${esc(e.price)}</span><span class="age">${esc(e.seller)}</span></div><div class="actions"><button class="btn gold" data-detail="${e.id}">Vaata lähemalt</button>${ticket}<button class="btn" data-select="${e.id}">⌖ Kaardil</button></div><button class="lab-favorite ${labSaved.favorites.includes(String(e.id))?'on':''}" type="button" data-lab-fav="${e.id}">${labSaved.favorites.includes(String(e.id))?'❤️ Lemmikutes':'♡ Salvesta lemmikuks'}</button><button class="lab-favorite" type="button" data-lab-discuss="${e.id}">💬 Arutelu</button></div></article>`;
+return `<article class="event"><div class="eventbody"><div class="eventHeading"><span class="typeLabel">${esc(e.category)}</span><span class="venueLabel">${esc(e.district)}</span></div><div class="when">${esc(formatDate(e.date))} ${e.time?'· '+esc(e.time):''}</div><h3 data-detail="${e.id}" tabindex="0" role="button" aria-label="Vaata ürituse infot">${esc(e.title)}</h3><div class="meta">⌖ ${esc(e.venue)}${e.address?' · '+esc(e.address):''}<br>${e.age==='18+'?'Vanusepiirang 18+':'Vanusepiirang kinnitamata'}</div><div class="foot"><span class="price">${esc(e.price)}</span><span class="age">${esc(e.seller)}</span></div><div class="actions"><button class="btn gold" data-detail="${e.id}">Vaata lähemalt</button>${ticket}<button class="btn" data-select="${e.id}">⌖ Kaardil</button></div><button class="lab-favorite ${labSaved.favorites.includes(String(e.id))?'on':''}" type="button" data-lab-fav="${e.id}">${labSaved.favorites.includes(String(e.id))?'❤️ Lemmikutes':'♡ Salvesta lemmikuks'}</button><button class="lab-favorite" type="button" data-lab-discuss="${e.id}">💬 Arutelu</button><button class="lab-favorite" type="button" data-lab-share="${e.id}">↗ Jaga sõbraga</button></div></article>`;
 }
 function render(){visible=filtered();$('count').textContent=visible.length+' üritust';$('cards').innerHTML=visible.length?visible.map(card).join(''):'<div class="empty">Sellele otsingule pole tulevasi üritusi.</div>';$('cards').querySelectorAll('[data-detail]').forEach(el=>{el.onclick=()=>openDetail(Number(el.dataset.detail));el.onkeydown=ev=>{if(ev.key==='Enter')openDetail(Number(el.dataset.detail))}});$('cards').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.select),true));$('locations').innerHTML=visible.filter(e=>e.address).map(e=>`<button class="locationbtn" data-go="${e.id}">${esc(e.venue)}<span>⌖</span></button>`).join('');$('locations').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.go),true));if(selected&&!visible.some(e=>e.id===selected.id))selected=null;if(!selected&&visible.length){selected=visible.find(e=>e.address)||visible[0];setGoogle(selected)}refreshMarkers();if(typeof labRefreshExtra==='function')labRefreshExtra()}
 function openDetail(id){const e=EVENTS.find(x=>x.id===id);if(!e)return;const d=VERIFIED_DETAILS[id]||{};const facts=[['Kuupäev',formatDate(e.date)],['Algus',e.time||'Korraldaja lehel'],['Koht',e.venue],['Aadress',e.address||'Vaata korraldaja lehelt'],['Vanusepiirang',d.age||(e.age==='18+'?'18+':'Ei ole kinnitatud')],['Pilet',e.price]];$('detailContent').innerHTML=`<div class="detailContent"><span class="eyebrow">${esc(e.category)} · ${esc(e.district)}</span><h2>${esc(e.title)}</h2><p>${esc(d.description||'Ürituse täpne programm ja kirjeldus ei ole NIGHTLYs veel ametlikust allikast kinnitatud. Vaata korraldaja lehte, et saada ajakohane info.')}</p><h3>Kes esineb?</h3><p>${esc(d.artists||'Esinejate nimekiri ei ole veel kinnitatud. Vaata ürituse ametlikku lehte.')}</p>${d.ends?`<p><strong>Lõpp:</strong> ${esc(d.ends)}</p>`:''}<div class="detailFacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}</div><div class="detailButtons"><a class="btn gold" href="${esc(e.url)}" target="_self" rel="noopener noreferrer">${e.directTicket?'Osta piletid ↗':'Ürituse allikas ↗'}</a><a class="btn" href="${esc(mapsSearch(e))}" target="_self" rel="noopener noreferrer">Google Maps ↗</a></div><p style="font-size:12px">Allikas: <a href="${esc(d.source||e.url)}" target="_self" rel="noopener noreferrer">Korraldaja / piletimüüja leht ↗</a>. Puuduvad andmed on märgitud kinnitamata.</p></div>`;$('detailOverlay').classList.add('open');document.body.style.overflow='hidden'}
@@ -311,6 +340,36 @@ $('labEventForm').addEventListener('submit',e=>{e.preventDefault();if(!labCommen
 $('labCommentEvent').onchange=labCommentsDraw;
 $('labFree').onclick=()=>{labFreeOnly=!labFreeOnly;$('labFree').classList.toggle('on',labFreeOnly);render()};
 $('labOnlyFav').onclick=()=>{labFavOnly=!labFavOnly;$('labOnlyFav').classList.toggle('on',labFavOnly);render()};
+async function nightlyShare(title,text,url){
+  const payload={title,text,url};
+  if(navigator.share){try{await navigator.share(payload);$('labShareStatus').textContent='Jagamismenüü avati.';return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+' '+url);$('labShareStatus').textContent='Jagamislink kopeeritud. Saad selle sõbrale saata.';return}catch(e){}
+  window.prompt('Kopeeri see link sõbrale:',url);
+  $('labShareStatus').textContent='Kui automaatne jagamine ei toimi, kopeeri avanenud link käsitsi.';
+}
+function nightlyShareEvent(id){
+ const e=EVENTS.find(item=>String(item.id)===String(id));
+ if(!e)return;
+ const url=/^https:\/\//.test(e.url||'')?e.url:location.href;
+ nightlyShare(e.title,'NIGHTLY soovitab: '+e.title+' · '+e.date+' · '+e.venue+'.',url);
+}
+$('labSharePage').onclick=()=>nightlyShare('NIGHTLY – Tallinna üritused','Vaata NIGHTLY üritusi Tallinnas!',location.href.split('#')[0]);
+$('labCopyPage').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('labShareStatus').textContent='NIGHTLY link kopeeritud!'}catch(e){window.prompt('Kopeeri link:',location.href.split('#')[0])}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab-share]');if(b){nightlyShareEvent(b.dataset.labShare)}});
+let nightlyInstallPrompt=null;
+const installBtn=$('labInstallButton'),installStatus=$('labInstallStatus');
+const isiOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+installBtn.textContent='Lisa avakuvale';
+installBtn.disabled=false;
+installStatus.textContent=isiOS?'iPhone’is kasuta Safari jagamismenüüd → Lisa avakuvale.':'Kui installimise nupp ei avane, kasuta brauseri menüüd → Lisa avakuvale.';
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();nightlyInstallPrompt=event;installBtn.textContent='Paigalda NIGHTLY'});
+installBtn.onclick=async()=>{
+ if(!nightlyInstallPrompt){installStatus.textContent=isiOS?'Safaris vajuta Jaga → Lisa avakuvale.':'Ava Chrome menüü ja vali Paigalda / Lisa avakuvale, kui see valik on saadaval.';return}
+ const event=nightlyInstallPrompt;nightlyInstallPrompt=null;event.prompt();
+ try{const response=await event.userChoice;installStatus.textContent=response.outcome==='accepted'?'Brauser võttis paigaldamise vastu.':'Paigaldamine jäi pooleli.';}catch(e){installStatus.textContent='Vaata brauseri installimise juhiseid.'}
+};
+window.addEventListener('appinstalled',()=>{installStatus.textContent='NIGHTLY lisati sinu seadmesse!';installBtn.disabled=true;installBtn.textContent='Paigaldatud'});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./nightly-preview-sw.js').catch(e=>console.warn('NIGHTLY offline registration unavailable',e)))}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-lab-fav]');if(f){const id=f.dataset.labFav;labSaved.favorites=labSaved.favorites.includes(id)?labSaved.favorites.filter(x=>x!==id):[...labSaved.favorites,id];labPersist();render();return}const d=e.target.closest('[data-lab-discuss]');if(d){$('labCommentEvent').value=d.dataset.labDiscuss;labCommentsDraw();$('labComments').scrollIntoView({behavior:'smooth'})}});
 function labNumericPrice(e){if(labIsFree(e))return 0;const m=String(e.price||'').match(/(?:€\s*|^|alates\s*|from\s*€\s*)(\d+(?:[.,]\d+)?)/i);return m?Number(m[1].replace(',','.')):null}
 function labSuggest(){
