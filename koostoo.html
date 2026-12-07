@@ -138,7 +138,7 @@ document.getElementById('copyRequest').addEventListener('click',async function()
  const m=ready();if(!m)return;
  stash(m);
  try{await navigator.clipboard.writeText(m);status('Päringu tekst kopeeritud. Kleebi see e-kirja ja saada aadressile tarbejakob@gmail.com.')}
- catch(e){const t=document.createElement('textarea');t.value=m;t.style.width='100%';t.style.minHeight='180px';document.getElementById('sendStatus').replaceChildren(t);document.getElementById('sendStatus').hidden=false;t.select();status('Kui automaatne kopeerimine ei toimi, vali tekst ja kopeeri käsitsi.');}
+ catch(e){const t=document.createElement('textarea');t.value=m;t.style.width='100%';t.style.minHeight='180px';const el=document.getElementById('sendStatus');el.hidden=false;el.textContent='Vali allolev tekst ja kopeeri käsitsi: ';el.appendChild(t);t.select();}
 });
 document.getElementById('mailRequest').addEventListener('click',function(){
  const m=ready();if(!m)return;
