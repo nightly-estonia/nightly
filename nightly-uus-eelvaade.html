@@ -102,9 +102,27 @@ header .nav a{padding:10px 2px;cursor:pointer}
 @media(max-width:600px){.lab-cols,.lab-columns2{grid-template-columns:1fr}.lab-panel{padding:17px}}
 </style></head>
 <body>
-<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="/koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="/koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
-<main class="main" id="uritused">
+<main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
+<div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
+<h2 class="lab-title" style="font-size:clamp(28px,5vw,43px)">EI TEA, <span>KUHU MINNA?</span></h2>
+<p class="lab-hint">Kirjelda, millist õhtut soovid. NIGHTLY otsib sinu eelistustega sobivad päris üritused ja näitab, miks need sobivad.</p>
+<div class="lab-controls" style="align-items:stretch">
+<input class="lab-input" id="labWish" style="flex:1;min-width:200px;font-size:15px" aria-label="Kirjelda soovitud üritust" placeholder="Näiteks: tahan homme odavat house-pidu">
+<button class="lab-control on" id="labFind" type="button" style="font-size:14px">✨ Leia mulle üritus</button>
+</div>
+<div class="lab-controls" id="labPrompts">
+<button type="button" class="lab-control" data-lab-prompt="Täna DJ-pidu">🔥 Täna DJ-pidu</button>
+<button type="button" class="lab-control" data-lab-prompt="Tasuta kontsert">🎟 Tasuta kontsert</button>
+<button type="button" class="lab-control" data-lab-prompt="Homme kontsert alla 20 euro">💶 Homme alla 20 €</button>
+<button type="button" class="lab-control" data-lab-prompt="Nädalavahetusel Põhja-Tallinnas">📍 Nädalavahetusel</button>
+</div>
+<div class="lab-hint" id="labAnswer" role="status" aria-live="polite">💬 Kirjuta oma soov või vali üks näide. Sündmused tulevad NIGHTLY ürituste loendist.</div>
+<div class="lab-cols" id="labResults"></div>
+<p class="lab-hint" style="font-size:11px">Prooviversiooni soovitaja on nutikas otsingureeglistik, mitte ühendatud AI-mudel. Päris AI-vestlus vajab turvalist serveriühendust.</p>
+</section>
+
 <div class="toolbar"><input class="control" id="search" placeholder="⌕  Otsi üritust, artisti või klubi"><select class="control" id="district"><option value="">Kõik linnaosad</option></select><input class="control" type="date" id="date" aria-label="Kuupäev"><select class="control" id="age"><option value="">Iga vanusepiirang</option><option value="18+">18+</option><option value="muu">Muud / teadmata</option></select><button class="reset" id="reset">Tühjenda</button></div>
 <section id="labTrending" class="lab-panel">
  <div class="eyebrow">NIGHTLY UPDATE · EELVAADE</div>
@@ -119,7 +137,6 @@ header .nav a{padding:10px 2px;cursor:pointer}
 <p id="fbSyncStatus" style="font-size:12px;opacity:.75;margin:12px 0">Tallinna ürituste automaatvoogu laaditakse…</p>
 <section id="allikad" class="sourcesSection"><h2>Ürituste allikad</h2><p>Siit saad avada ürituste ja piletite allikad. Avalike Tallinna ürituste automaatvoog kasutab Viidad andmeallikat. Facebooki link näidatakse ainult siis, kui avalikus kirjes on Facebooki originaallink. See ei ole Facebooki täielik API.</p><div class="more"><a target="_self" rel="noopener noreferrer" href="https://www.facebook.com/events/">Facebook Events ↗</a><a target="_self" rel="noopener noreferrer" href="https://fienta.com/et">Fienta ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.piletilevi.ee">Piletilevi ↗</a><a target="_self" rel="noopener noreferrer" href="https://viidad.ee/tallinn/events">Viidad ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.visittallinn.ee/est/külastaja/mida-teha/sündmused">Visit Tallinn ↗</a></div></section>
 <section id="labStories" class="lab-panel"><div class="eyebrow">NIGHTLY STORIES · EELVAADE</div><h2 class="lab-title">🎬 NIGHTLY <span>STORIES</span></h2><p class="lab-hint">Lühikesed ürituste kaardid. Need ei ole veel videod.</p><div id="labStoryCards" class="lab-cols"></div></section>
-<section id="labRecommend" class="lab-panel"><div class="eyebrow">AVASTA OMA ÕHTU</div><h2 class="lab-title">✨ LEIA OMA <span>ÖÖ</span></h2><p class="lab-hint">Kirjuta näiteks „tasuta kontsert”, „DJ Põhja-Tallinnas” või „kontsert alla 20 euro”. Esialgu reeglipõhine soovitaja, mitte tehisintellekti mudel.</p><div class="lab-controls"><input class="lab-input" id="labWish" style="flex:1;min-width:180px" placeholder="Millist õhtut otsid?"><button class="lab-control on" id="labFind" type="button">✨ Soovita</button></div><div class="lab-cols" id="labResults"></div></section>
 <section id="labComments" class="lab-panel"><div class="eyebrow">NIGHTLY COMMUNITY</div><h2 class="lab-title">💬 RÄÄGIME <span>ÖÖST</span></h2><p class="lab-hint">Ühine arutelu ning kommentaarid ürituste kohta. Prooviversioon salvestab kommentaarid ainult sinu brauserisse; teised neid ei näe. Ära lisa isikuandmeid.</p><div class="lab-columns2"><div class="lab-mini"><h3>🌙 Ühine kommentaaride sein</h3><div id="labGeneralList"></div><form class="lab-form" id="labGeneralForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div><div class="lab-mini"><h3>🎟 Ürituse arutelu</h3><select class="lab-input" id="labCommentEvent"><option value="">Vali üritus</option></select><div id="labEventList"></div><form class="lab-form" id="labEventForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div></div></section></main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
 <div id="detailOverlay" class="detailOverlay" role="dialog" aria-modal="true" aria-label="Ürituse detailid"><div class="detailPanel" id="detailPanel"><button class="closeDetail" id="closeDetail" aria-label="Sulge">×</button><div id="detailContent"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -296,10 +313,31 @@ $('labFree').onclick=()=>{labFreeOnly=!labFreeOnly;$('labFree').classList.toggle
 $('labOnlyFav').onclick=()=>{labFavOnly=!labFavOnly;$('labOnlyFav').classList.toggle('on',labFavOnly);render()};
 document.addEventListener('click',e=>{const f=e.target.closest('[data-lab-fav]');if(f){const id=f.dataset.labFav;labSaved.favorites=labSaved.favorites.includes(id)?labSaved.favorites.filter(x=>x!==id):[...labSaved.favorites,id];labPersist();render();return}const d=e.target.closest('[data-lab-discuss]');if(d){$('labCommentEvent').value=d.dataset.labDiscuss;labCommentsDraw();$('labComments').scrollIntoView({behavior:'smooth'})}});
 function labNumericPrice(e){if(labIsFree(e))return 0;const m=String(e.price||'').match(/(?:€\s*|^|alates\s*|from\s*€\s*)(\d+(?:[.,]\d+)?)/i);return m?Number(m[1].replace(',','.')):null}
-function labSuggest(){const q=$('labWish').value.toLocaleLowerCase('et').trim(),budget=q.match(/(?:alla|kuni|max)\s*(\d{1,3})/),max=budget?Number(budget[1]):null;
- const result=EVENTS.filter(e=>isNightlifeEvent(e)&&e.date>=today()).filter(e=>{const txt=[e.title,e.category,e.venue,e.district].join(' ').toLocaleLowerCase('et');if(q.includes('tasuta')&&!labIsFree(e))return false;if(max!==null&&(labNumericPrice(e)===null||labNumericPrice(e)>max))return false;const types=['kontsert','festival','dj','ööklubi','pidu'];const type=types.find(x=>q.includes(x));if(type&&!txt.includes(type))return false;const areas=['kesklinn','põhja-tallinn','lasnamäe','mustamäe','kristiine','haabersti','nõmme','pirita'];const area=areas.find(x=>q.includes(x));if(area&&!txt.includes(area))return false;return true}).slice(0,6);
- $('labResults').innerHTML=result.map(labMini).join('')||'<div class="lab-empty">Sobivaid üritusi ei leitud. Proovi teisi märksõnu.</div>';
+function labSuggest(){
+ const q=$('labWish').value.toLocaleLowerCase('et').trim();
+ if(!q){$('labAnswer').textContent='Kirjuta soov või vali näide, näiteks „tasuta kontsert”.';$('labResults').innerHTML='';return}
+ const budget=q.match(/(?:alla|kuni|max)\\s*(\\d{1,3})/);
+ const max=budget?Number(budget[1]):null;
+ const now=today(),tomorrow=new Date(now+'T12:00:00');tomorrow.setDate(tomorrow.getDate()+1);
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const tomorrowISO=iso(tomorrow);
+ const isWeekend=/nädalavahetus|nädalalõpp|weekend/.test(q);
+ const dayFilter=/homme/.test(q)?e=>e.date===tomorrowISO:/täna|tonight/.test(q)?e=>e.date===now:isWeekend?e=>{const d=new Date(e.date+'T12:00:00').getDay();return (d===5||d===6||d===0)&&e.date>=now}:e=>true;
+ const aliases=[{words:['house','techno','dj'],test:e=>/dj|club|hall|öök(lubi)?|pidu|house|techno/i.test([e.title,e.category,e.venue].join(' '))},{words:['kontsert','live','bänd','muusika'],test:e=>/kontsert|live|bänd|album|concert|music/i.test([e.title,e.category].join(' '))},{words:['festival'],test:e=>/festival/i.test([e.category,e.title].join(' '))}];
+ const category=aliases.find(a=>a.words.some(w=>q.includes(w)));
+ const areas=['kesklinn','põhja-tallinn','lasnamäe','mustamäe','kristiine','haabersti','nõmme','pirita'];
+ const area=areas.find(x=>q.includes(x));
+ const result=EVENTS.filter(e=>isNightlifeEvent(e)&&e.date>=now&&dayFilter(e)).filter(e=>{
+  if(/tasuta|free/.test(q)&&!labIsFree(e))return false;
+  if(max!==null&&(labNumericPrice(e)===null||labNumericPrice(e)>max))return false;
+  if(category&&!category.test(e))return false;
+  if(area&&String(e.district).toLocaleLowerCase('et')!==area)return false;
+  return true
+ }).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')).slice(0,6);
+ $('labAnswer').textContent=result.length?'✨ Leidsin '+result.length+' sobivat üritust sinu soovile „'+q+'”. Vaata valikuid allpool.':'💬 Praegu ei leidnud sellele soovile sobivaid tulevasi üritusi. Proovi näiteks „kontsert”, „tasuta” või vali teine päev.';
+ $('labResults').innerHTML=result.map(labMini).join('');
 }
+document.querySelectorAll('[data-lab-prompt]').forEach(b=>b.onclick=()=>{$('labWish').value=b.dataset.labPrompt;labSuggest()});
 $('labFind').onclick=labSuggest;$('labWish').addEventListener('keydown',e=>{if(e.key==='Enter')labSuggest()});
 try{labRefreshExtra()}catch(e){console.warn('LAB extras',e)}
 </script></body></html>
