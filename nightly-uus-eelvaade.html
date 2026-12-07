@@ -474,6 +474,8 @@ try{labRefreshExtra()}catch(e){console.warn('LAB extras',e)}
 <script>
 (function(){
 'use strict';
+const email='tarbejakob@gmail.com';
+const get=id=>document.getElementById(id);
 function formText(form){
  const values=[...new FormData(form).entries()].filter(([name,value])=>String(value).trim()).map(([name,value])=>name+': '+String(value).trim());
  return values.join('\n');
