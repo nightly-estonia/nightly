@@ -129,9 +129,8 @@ function stash(m){try{sessionStorage.setItem('nightly-last-request',m)}catch(e){
 function openGmail(m){
  stash(m);
  const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('tarbejakob@gmail.com')+'&su='+encodeURIComponent('NIGHTLY – koostööpäring')+'&body='+encodeURIComponent(m);
- const w=window.open(url,'_blank','noopener,noreferrer');
- if(!w)status('Gmaili aken võis olla blokeeritud. Luba hüpikaken või kasuta nuppu „Kopeeri päringu tekst”.');
- else status('Gmaili kiri avati. Kontrolli sisu ja vajuta Gmailis „Saada”.');
+ status('Avan Gmailis valmis e-kirja. Vajuta Gmailis „Saada”, et päring päriselt teele läheks.');
+ location.assign(url);
 }
 form.addEventListener('submit',function(e){e.preventDefault();const m=ready();if(m)openGmail(m)});
 document.getElementById('copyRequest').addEventListener('click',async function(){
