@@ -61,8 +61,11 @@ textarea{min-height:120px;resize:vertical}.submit{background:var(--gold);border:
 <div class="field wide" id="omaKestusVali" hidden><label for="omaKestus">Oma valik: arv *</label><input id="omaKestus" name="oma_kestus_arv" type="number" min="1" max="3650" step="1" placeholder="Näiteks 3"><select id="omaKestusYhik" name="oma_kestuse_yhik"><option value="päeva">päeva</option><option value="nädalat">nädalat</option><option value="kuud">kuud</option></select></div>
 <div class="field wide fine" id="hinnaKokkuvote" aria-live="polite">Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.</div>
 <div class="field wide"><label for="kirjeldus">Miks soovid NIGHTLYs reklaami? *</label><textarea id="kirjeldus" name="kirjeldus" maxlength="2000" required placeholder="Kirjelda oma äri või üritust, millist reklaami soovid ja miks seda vajad."></textarea></div>
-<div class="field wide fine">Päring edastatakse FormSubmiti kaudu aadressile tarbejakob@gmail.com. Enne saatmist võib avaneda robotikontroll. Pärast edukat saatmist saadab FormSubmit kliendile automaatse kinnituskirja. Päevade ja nädalate hind on arvutatud 30-päevase kuu alusel. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
-<button class="submit wide" id="sendRequest" type="submit">Saada päring</button><div class="field wide" id="sendStatus" role="status" aria-live="polite" hidden></div>
+<div class="field wide fine">Päringu saadad oma e-posti kaudu aadressile tarbejakob@gmail.com. Enne saatmist saad kirja üle vaadata. Päevade ja nädalate hind on arvutatud 30-päevase kuu alusel. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
+<button class="submit wide" id="sendRequest" type="submit">Ava päring Gmailis</button>
+<div class="field wide" style="display:flex;gap:8px;flex-wrap:wrap"><button class="submit" id="copyRequest" type="button" style="flex:1;min-width:160px;background:#28221b">Kopeeri päringu tekst</button><button class="submit" id="mailRequest" type="button" style="flex:1;min-width:160px;background:#28221b">Ava e-postirakenduses</button></div>
+<div class="field wide fine">Pärast nupu „Ava päring Gmailis” vajutamist avaneb uus Gmaili kiri. <strong>Saadetud on päring alles siis, kui vajutad Gmailis „Saada”.</strong> Kui Gmail ei avane, kasuta teksti kopeerimist. Automaatvastust selles varulahenduses ei saadeta.</div>
+<div class="field wide" id="sendStatus" role="status" aria-live="polite" hidden></div>
 </form>
 </div>
 <footer>© NIGHTLY • YOUR CITY. YOUR NIGHT. • Reklaami pakkumised vajavad eelnevat kinnitamist.</footer>
@@ -97,11 +100,51 @@ info.textContent=total!==null?'Hinnanguline koguhind: '+formatter.format(total)+
 return {term,total};
 }
 [pakett,kestus,arv,yhik].forEach(el=>{el.addEventListener('change',update);el.addEventListener('input',update)});
-form.addEventListener('submit',function(e){
+function message(){
  const state=update();
- if(state.total===null){e.preventDefault();return;}
- document.getElementById('koguhindSaatmine').value=state.total.toFixed(2)+' EUR';
- document.getElementById('kestusSaatmine').value=state.term.name;
+ if(state.total===null)return null;
+ const names=['eesnimi','perekonnanimi','email','ettevote','kirjeldus'];
+ const fields=Object.fromEntries(names.map(name=>[name,form.elements[name].value.trim()]));
+ return [
+ 'NIGHTLY KOOSTÖÖPÄRING','',
+ 'Eesnimi: '+fields.eesnimi,
+ 'Perekonnanimi: '+fields.perekonnanimi,
+ 'E-post: '+fields.email,
+ 'Ettevõte / üritus: '+fields.ettevote,
+ 'Pakett: '+pakett.value,
+ 'Kestus: '+state.term.name,
+ 'Hinnanguline koguhind: '+state.total.toFixed(2)+' EUR','',
+ 'Selgitus:',fields.kirjeldus,'',
+ 'Päring ei ole siduv tellimus.'
+ ].join('\\n').replace(/\\n/g,'\n');
+}
+function ready(){
+ if(!form.reportValidity())return null;
+ const m=message();
+ if(!m){status('Vali sobiv pakett ja kestus.');return null;}
+ return m;
+}
+function status(s){const el=document.getElementById('sendStatus');el.hidden=false;el.textContent=s}
+function stash(m){try{sessionStorage.setItem('nightly-last-request',m)}catch(e){}}
+function openGmail(m){
+ stash(m);
+ const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('tarbejakob@gmail.com')+'&su='+encodeURIComponent('NIGHTLY – koostööpäring')+'&body='+encodeURIComponent(m);
+ const w=window.open(url,'_blank','noopener,noreferrer');
+ if(!w)status('Gmaili aken võis olla blokeeritud. Luba hüpikaken või kasuta nuppu „Kopeeri päringu tekst”.');
+ else status('Gmaili kiri avati. Kontrolli sisu ja vajuta Gmailis „Saada”.');
+}
+form.addEventListener('submit',function(e){e.preventDefault();const m=ready();if(m)openGmail(m)});
+document.getElementById('copyRequest').addEventListener('click',async function(){
+ const m=ready();if(!m)return;
+ stash(m);
+ try{await navigator.clipboard.writeText(m);status('Päringu tekst kopeeritud. Kleebi see e-kirja ja saada aadressile tarbejakob@gmail.com.')}
+ catch(e){const t=document.createElement('textarea');t.value=m;t.style.width='100%';t.style.minHeight='180px';document.getElementById('sendStatus').replaceChildren(t);document.getElementById('sendStatus').hidden=false;t.select();status('Kui automaatne kopeerimine ei toimi, vali tekst ja kopeeri käsitsi.');}
+});
+document.getElementById('mailRequest').addEventListener('click',function(){
+ const m=ready();if(!m)return;
+ stash(m);
+ location.href='mailto:tarbejakob@gmail.com?subject='+encodeURIComponent('NIGHTLY – koostööpäring')+'&body='+encodeURIComponent(m);
+ status('Kui e-postirakendus avanes, vajuta seal „Saada”. Kui ei avanenud, kasuta Gmaili või kopeerimist.');
 });
 const q=new URLSearchParams(location.search).get('pakett');
 const values={esiletostmine:'Esiletõstmine – 20 €/kuu',banner:'Bänner – 35 €/kuu',instagram:'Üritus ja Instagram – 50 €/kuu'};
