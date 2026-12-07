@@ -102,7 +102,7 @@ header .nav a{padding:10px 2px;cursor:pointer}
 @media(max-width:600px){.lab-cols,.lab-columns2{grid-template-columns:1fr}.lab-panel{padding:17px}}
 </style></head>
 <body>
-<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="#labKoostoo">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
 <div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
@@ -137,7 +137,35 @@ header .nav a{padding:10px 2px;cursor:pointer}
 <p id="fbSyncStatus" style="font-size:12px;opacity:.75;margin:12px 0">Tallinna ürituste automaatvoogu laaditakse…</p>
 <section id="allikad" class="sourcesSection"><h2>Ürituste allikad</h2><p>Siit saad avada ürituste ja piletite allikad. Avalike Tallinna ürituste automaatvoog kasutab Viidad andmeallikat. Facebooki link näidatakse ainult siis, kui avalikus kirjes on Facebooki originaallink. See ei ole Facebooki täielik API.</p><div class="more"><a target="_self" rel="noopener noreferrer" href="https://www.facebook.com/events/">Facebook Events ↗</a><a target="_self" rel="noopener noreferrer" href="https://fienta.com/et">Fienta ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.piletilevi.ee">Piletilevi ↗</a><a target="_self" rel="noopener noreferrer" href="https://viidad.ee/tallinn/events">Viidad ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.visittallinn.ee/est/külastaja/mida-teha/sündmused">Visit Tallinn ↗</a></div></section>
 <section id="labStories" class="lab-panel"><div class="eyebrow">NIGHTLY STORIES · EELVAADE</div><h2 class="lab-title">🎬 NIGHTLY <span>STORIES</span></h2><p class="lab-hint">Lühikesed ürituste kaardid. Need ei ole veel videod.</p><div id="labStoryCards" class="lab-cols"></div></section>
-<section id="labComments" class="lab-panel"><div class="eyebrow">NIGHTLY COMMUNITY</div><h2 class="lab-title">💬 RÄÄGIME <span>ÖÖST</span></h2><p class="lab-hint">Ühine arutelu ning kommentaarid ürituste kohta. Prooviversioon salvestab kommentaarid ainult sinu brauserisse; teised neid ei näe. Ära lisa isikuandmeid.</p><div class="lab-columns2"><div class="lab-mini"><h3>🌙 Ühine kommentaaride sein</h3><div id="labGeneralList"></div><form class="lab-form" id="labGeneralForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div><div class="lab-mini"><h3>🎟 Ürituse arutelu</h3><select class="lab-input" id="labCommentEvent"><option value="">Vali üritus</option></select><div id="labEventList"></div><form class="lab-form" id="labEventForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div></div></section></main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
+<section id="labComments" class="lab-panel"><div class="eyebrow">NIGHTLY COMMUNITY</div><h2 class="lab-title">💬 RÄÄGIME <span>ÖÖST</span></h2><p class="lab-hint">Ühine arutelu ning kommentaarid ürituste kohta. Prooviversioon salvestab kommentaarid ainult sinu brauserisse; teised neid ei näe. Ära lisa isikuandmeid.</p><div class="lab-columns2"><div class="lab-mini"><h3>🌙 Ühine kommentaaride sein</h3><div id="labGeneralList"></div><form class="lab-form" id="labGeneralForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div><div class="lab-mini"><h3>🎟 Ürituse arutelu</h3><select class="lab-input" id="labCommentEvent"><option value="">Vali üritus</option></select><div id="labEventList"></div><form class="lab-form" id="labEventForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div></div></section><section id="labKoostoo" class="lab-panel" style="scroll-margin-top:135px">
+ <div class="eyebrow">NIGHTLY KOOSTÖÖ · TALLINN</div>
+ <h2 class="lab-title">SINU ÜRITUS. <span>ROHKEM NÄHTAVUST.</span></h2>
+ <p class="lab-hint">Korraldajad saavad saata koostööpäringu. Päring on tasuta ega ole siduv tellimus.</p>
+ <div class="lab-cols">
+ <article class="lab-mini"><div class="lab-label">ÜRITUSE ESILETÕSTMINE</div><h3>20 € / kuu</h3><p class="lab-hint">Too oma üritus NIGHTLYs paremini esile.</p><button class="lab-control" type="button" data-lab-package="Ürituse esiletõstmine – 20 €/kuu">Küsi pakkumist</button></article>
+ <article class="lab-mini"><div class="lab-label">REKLAAMBÄNNER</div><h3>35 € / kuu</h3><p class="lab-hint">Reklaambänner NIGHTLY lehel.</p><button class="lab-control" type="button" data-lab-package="Reklaambänner – 35 €/kuu">Küsi pakkumist</button></article>
+ <article class="lab-mini"><div class="lab-label">ÜRITUS + INSTAGRAM</div><h3>50 € / kuu</h3><p class="lab-hint">Ürituse esiletõstmine koos Instagrami koostööga.</p><button class="lab-control" type="button" data-lab-package="Üritus + Instagram – 50 €/kuu">Küsi pakkumist</button></article>
+ </div>
+ <div class="lab-mini" id="labTellimine">
+ <h3>Saada koostööpäring</h3>
+ <p class="lab-hint">Vorm kasutab sama FormSubmit teenust nagu NIGHTLY koostööleht. Võib avaneda robotikontroll. Ära sisesta makseandmeid.</p>
+ <form id="labCoopForm" class="lab-form" action="https://formsubmit.co/tarbejakob@gmail.com" method="POST">
+ <input type="hidden" name="_subject" value="NIGHTLY uus reklaamipäring – eelvaate lehelt">
+ <input type="hidden" name="_captcha" value="true">
+ <input type="hidden" name="_next" value="https://nightlyest.netlify.app/">
+ <input type="hidden" name="_autoresponse" value="Tere! Täname, et tundsid huvi NIGHTLY reklaamivõimaluste vastu! Oleme sinu päringu kätte saanud ja võtame sinuga ühendust. Parimate soovidega, NIGHTLY meeskond.">
+ <input class="lab-input" name="eesnimi" required maxlength="80" placeholder="Eesnimi">
+ <input class="lab-input" name="perekonnanimi" required maxlength="80" placeholder="Perekonnanimi">
+ <input class="lab-input" name="email" type="email" required maxlength="180" placeholder="Sinu e-post">
+ <input class="lab-input" name="ettevote" required maxlength="120" placeholder="Ettevõte või ürituse nimi">
+ <select class="lab-input" name="pakett" id="labCoopPackage" required>
+ <option value="">Vali reklaamipakett</option><option>Ürituse esiletõstmine – 20 €/kuu</option><option>Reklaambänner – 35 €/kuu</option><option>Üritus + Instagram – 50 €/kuu</option><option>Eripakkumine</option>
+ </select>
+ <select class="lab-input" name="kestus" required><option value="">Vali kestus</option><option>1 päev</option><option>1 nädal</option><option>2 nädalat</option><option>1 kuu</option><option>6 kuud</option><option>1 aasta</option><option>Muu kestus (selgitan kirjelduses)</option></select>
+ <textarea class="lab-input" name="kirjeldus" required maxlength="2000" placeholder="Kirjelda, miks soovid NIGHTLYs reklaami"></textarea>
+ <button class="lab-control on" type="submit">Saada päring</button>
+ </form></div>
+ </section></main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
 <div id="detailOverlay" class="detailOverlay" role="dialog" aria-modal="true" aria-label="Ürituse detailid"><div class="detailPanel" id="detailPanel"><button class="closeDetail" id="closeDetail" aria-label="Sulge">×</button><div id="detailContent"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
@@ -340,4 +368,4 @@ function labSuggest(){
 document.querySelectorAll('[data-lab-prompt]').forEach(b=>b.onclick=()=>{$('labWish').value=b.dataset.labPrompt;labSuggest()});
 $('labFind').onclick=labSuggest;$('labWish').addEventListener('keydown',e=>{if(e.key==='Enter')labSuggest()});
 try{labRefreshExtra()}catch(e){console.warn('LAB extras',e)}
-</script></body></html>
+</script><script>document.querySelectorAll('[data-lab-package]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('labCoopPackage').value=button.dataset.labPackage;document.getElementById('labTellimine').scrollIntoView({behavior:'smooth'})}));</script></body></html>
