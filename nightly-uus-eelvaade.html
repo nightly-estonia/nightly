@@ -108,7 +108,7 @@ header .nav a{padding:10px 2px;cursor:pointer}
 @media(max-width:600px){}
 </style></head>
 <body>
-<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
 <div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
@@ -150,7 +150,29 @@ header .nav a{padding:10px 2px;cursor:pointer}
 <button class="lab-control on" id="labSharePage" type="button">↗ Jaga NIGHTLYt</button>
 <button class="lab-control" id="labCopyPage" type="button">🔗 Kopeeri NIGHTLY link</button>
 </div><div class="lab-notice" id="labShareStatus" role="status" aria-live="polite"></div></section>
-<section id="labComments" class="lab-panel"><div class="eyebrow">NIGHTLY COMMUNITY</div><h2 class="lab-title">💬 RÄÄGIME <span>ÖÖST</span></h2><p class="lab-hint">Ühine arutelu ning kommentaarid ürituste kohta. Prooviversioon salvestab kommentaarid ainult sinu brauserisse; teised neid ei näe. Ära lisa isikuandmeid.</p><div class="lab-columns2"><div class="lab-mini"><h3>🌙 Ühine kommentaaride sein</h3><div id="labGeneralList"></div><form class="lab-form" id="labGeneralForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div><div class="lab-mini"><h3>🎟 Ürituse arutelu</h3><select class="lab-input" id="labCommentEvent"><option value="">Vali üritus</option></select><div id="labEventList"></div><form class="lab-form" id="labEventForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div></div></section></main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
+<section id="labComments" class="lab-panel"><div class="eyebrow">NIGHTLY COMMUNITY</div><h2 class="lab-title">💬 RÄÄGIME <span>ÖÖST</span></h2><p class="lab-hint">Ühine arutelu ning kommentaarid ürituste kohta. Prooviversioon salvestab kommentaarid ainult sinu brauserisse; teised neid ei näe. Ära lisa isikuandmeid.</p><div class="lab-columns2"><div class="lab-mini"><h3>🌙 Ühine kommentaaride sein</h3><div id="labGeneralList"></div><form class="lab-form" id="labGeneralForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div><div class="lab-mini"><h3>🎟 Ürituse arutelu</h3><select class="lab-input" id="labCommentEvent"><option value="">Vali üritus</option></select><div id="labEventList"></div><form class="lab-form" id="labEventForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div></div></section><section id="meist" class="lab-panel" aria-labelledby="meist-pealkiri" style="scroll-margin-top:135px;border-color:#795c35;background:linear-gradient(135deg,#1d1915 0%,#111114 74%)">
+  <div class="eyebrow">MEIST · NIGHTLY ESTONIA</div>
+  <h2 id="meist-pealkiri" class="lab-title">MIS ON <span>NIGHTLY?</span></h2>
+  <p class="lab-hint" style="font-size:clamp(15px,2.1vw,18px);line-height:1.75;max-width:780px">NIGHTLY on Tallinna õhtuste ja öiste ürituste avastamiseks loodud veebileht. Soovime, et hea kontserdi, DJ-õhtu, festivali või klubiürituse leidmine oleks kiire, lihtne ja mugav.</p>
+  <div class="lab-columns2" style="margin-top:22px">
+    <article class="lab-mini"><div class="lab-label">01 · KES ME OLEME?</div>
+      <h3>Inimesed, kellele läheb korda Tallinna ööelu.</h3>
+      <p class="lab-hint">NIGHTLY on sõltumatu veebiprojekt, mille idee on tuua linna põnevamad õhtused sündmused ühte kohta. Keskendume eelkõige Tallinnale ning sellele, et sündmusi oleks lihtne avastada.</p>
+    </article>
+    <article class="lab-mini"><div class="lab-label">02 · MIKS ME NIGHTLY LÕIME?</div>
+      <h3>Sest hea õhtu ei peaks algama lõputu otsimisega.</h3>
+      <p class="lab-hint">Ürituste info on laiali erinevatel lehtedel ja kanalites. Tahtsime luua koha, kust saad kiiresti vaadata, mis toimub täna, homme või nädalavahetusel, ja leida just enda maitsele sobiva sündmuse.</p>
+    </article>
+  </div>
+  <div class="lab-mini" style="margin-top:16px">
+    <div class="lab-label">03 · MEIE EESMÄRK</div>
+    <h3>Rohkem avastamist. Vähem otsimist.</h3>
+    <p class="lab-hint">NIGHTLY aitab tutvuda Tallinna üritustega, filtreerida valikuid kuupäeva, asukoha ja sündmuse tüübi järgi ning liikuda edasi korraldaja ametliku info või piletimüügi juurde. Töötame selle nimel, et lehte oleks aina mugavam kasutada.</p>
+    <p class="lab-hint" style="margin-top:12px">Oled ürituse korraldaja või soovid meiega koostööd teha? <a href="./koostoo.html" style="color:#e3c17b;text-decoration:underline">Vaata koostöövõimalusi</a>.</p>
+  </div>
+  <p class="lab-small-note" style="margin-top:16px">NIGHTLY on ürituste avastamise keskkond. Ürituste toimumise, piletite ja tingimuste lõplikku infot kontrolli alati korraldaja lehelt.</p>
+</section>
+</main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
 <div id="detailOverlay" class="detailOverlay" role="dialog" aria-modal="true" aria-label="Ürituse detailid"><div class="detailPanel" id="detailPanel"><button class="closeDetail" id="closeDetail" aria-label="Sulge">×</button><div id="detailContent"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
