@@ -119,10 +119,10 @@ header .nav a{padding:10px 2px;cursor:pointer}
 .nightly-faq summary{cursor:pointer;font-size:14px;font-weight:700;color:#e3c17b}
 .nightly-faq details p{color:#c4bcb0;font-size:13px;line-height:1.65;margin:10px 0 0}
 .nightly-link{color:#e3c17b;text-decoration:underline}
-.nightly-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:19px 0}
-.nightly-stats-grid .lab-mini strong{font-size:clamp(22px,3vw,34px);color:#e3c17b;margin-top:12px}
-@media(max-width:680px){.nightly-service-form,.nightly-stats-grid{grid-template-columns:1fr 1fr}.nightly-service-form label[style*="grid-column"]{grid-column:1/-1}}
-@media(max-width:440px){.nightly-service-form,.nightly-stats-grid{grid-template-columns:1fr}}
+
+
+@media(max-width:680px){.nightly-service-form,.nightly-service-form label[style*="grid-column"]{grid-column:1/-1}}
+@media(max-width:440px){.nightly-service-form,}
 </style></head>
 <body>
 <div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#lisa-uritus">Lisa üritus</a><a href="#abi">Abi</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
@@ -240,17 +240,6 @@ header .nav a{padding:10px 2px;cursor:pointer}
   <div class="nightly-form-actions"><button type="submit" class="lab-control on">✉ Koosta veateade</button><button type="button" class="lab-control" data-copy-form="nightlyReportForm">Kopeeri veateade</button></div>
  </form>
  <p class="nightly-form-status" id="nightlyReportStatus" role="status" aria-live="polite"></p>
-</section>
-<section id="korraldaja-statistika" class="lab-panel nightly-service">
- <div class="eyebrow">KORRALDAJALE · KATSEVERSIOON</div><h2 class="lab-title">📊 ÜRITUSTE <span>STATISTIKA</span></h2>
- <p class="lab-hint">Näidisstatistika näitab ainult <strong>selles brauseris</strong> tehtud tegevusi; need ei ole NIGHTLY kõigi külastajate vaatamised ega klikkide koguarv. Tõelise korraldaja statistika jaoks on vaja serveripoolset mõõtmist.</p>
- <div class="nightly-stats-grid">
-  <article class="lab-mini"><div class="lab-label">Üritusi andmetes</div><strong id="nStatTotal">—</strong></article>
-  <article class="lab-mini"><div class="lab-label">Selles brauseris avatud detaile</div><strong id="nStatDetails">0</strong></article>
-  <article class="lab-mini"><div class="lab-label">Selle brauseri piletiklike</div><strong id="nStatClicks">0</strong></article>
-  <article class="lab-mini"><div class="lab-label">Selle brauseri lemmikuid</div><strong id="nStatFaves">0</strong></article>
- </div>
- <p class="nightly-form-status" id="nStatInfo" role="status">Arvud uuenevad lehte kasutades, kui brauser lubab kohalikku salvestamist.</p>
 </section>
 <section id="privaatsus" class="lab-panel nightly-service">
  <div class="eyebrow">LÄBIPAISTVUS · NIGHTLY</div><h2 class="lab-title">🔒 PRIVAATSUS<span>TEAVE</span></h2>
@@ -485,23 +474,6 @@ try{labRefreshExtra()}catch(e){console.warn('LAB extras',e)}
 <script>
 (function(){
 'use strict';
-const prefix='nightly-preview-local-stats-v1';
-const email='tarbejakob@gmail.com';
-let counts={details:0,tickets:0};
-try {const saved=JSON.parse(localStorage.getItem(prefix)||'{}'); counts={details:Math.max(0,Number(saved.details)||0),tickets:Math.max(0,Number(saved.tickets)||0)};} catch(e){}
-function get(id){return document.getElementById(id);}
-function refreshStats(){
- get('nStatTotal').textContent=typeof EVENTS!=='undefined'?EVENTS.filter(e=>typeof isNightlifeEvent==='function'?isNightlifeEvent(e):true).length:'—';
- get('nStatDetails').textContent=counts.details.toLocaleString('et-EE');
- get('nStatClicks').textContent=counts.tickets.toLocaleString('et-EE');
- get('nStatFaves').textContent=typeof labSaved!=='undefined'&&Array.isArray(labSaved.favorites)?labSaved.favorites.length.toLocaleString('et-EE'):'—';
-}
-function record(kind){
- if(!(kind in counts))return;
- counts[kind]++;
- try{localStorage.setItem(prefix,JSON.stringify(counts));}catch(e){}
- refreshStats();
-}
 function formText(form){
  const values=[...new FormData(form).entries()].filter(([name,value])=>String(value).trim()).map(([name,value])=>name+': '+String(value).trim());
  return values.join('\n');
@@ -528,15 +500,6 @@ Object.entries(statuses).forEach(([id,statusId])=>{
   catch(e){window.prompt('Kopeeri päringu tekst:',copy);status.textContent='Kopeeri tekst ja saada see ise e-kirjaga.';}
  });
 });
-document.addEventListener('click',ev=>{
- if(ev.target.closest('[data-detail]'))record('details');
- const a=ev.target.closest('a[href]');
- if(!a)return;
- const href=a.getAttribute('href')||'';
- if(/^https:\/\//.test(href)&&(/fienta|pilet|ticket|eventbrite/i.test(href)||a.textContent.toLowerCase().includes('pilet')))record('tickets');
-});
-document.addEventListener('click',ev=>{if(ev.target.closest('[data-lab-fav]'))setTimeout(refreshStats,0);});
-refreshStats();
 })();
 </script>
 </body></html>
