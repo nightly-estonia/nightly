@@ -95,7 +95,7 @@ header .nav a{padding:10px 2px;cursor:pointer}
 .lab-input{width:100%;background:#151519;border:1px solid #514435;color:white;padding:13px;border-radius:10px;font:inherit}
 .lab-form textarea{min-height:80px;resize:vertical}
 .lab-columns2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.lab-story{min-height:180px;background:radial-gradient(circle at 75% 14%,#79512455,transparent 55%),#19191d;display:flex;flex-direction:column;justify-content:space-between}
+
 .lab-label{color:var(--gold);font-size:11px;letter-spacing:.13em;font-weight:800}
 .lab-empty{color:var(--muted);border:1px dashed #514335;border-radius:10px;padding:18px;font-size:13px}
 @media(max-width:850px){.lab-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -142,7 +142,6 @@ header .nav a{padding:10px 2px;cursor:pointer}
 <p class="disclaimer">NIGHTLY kasutab avalikke üritusteallikaid; see on prototüüp, mitte reaalajas piletite saadavuse garantii. Google Maps kuvab Tallinna ja valitud ürituse asukohta ilma API võtmeta. Tallinna kaart kuvab Google Mapsi manustatud vaadet; asukohtade valik asub kaardi all. Kui väliseid kaarte blokeeritakse, saab kaardi avada otse Google Mapsis. Asukohaandmed tuvastatakse avaliku geokodeerimisteenusega ning osa ebatäpse aadressiga üritusi võib olla ilma markerita.</p>
 <p id="fbSyncStatus" style="font-size:12px;opacity:.75;margin:12px 0">Tallinna ürituste automaatvoogu laaditakse…</p>
 <section id="allikad" class="sourcesSection"><h2>Ürituste allikad</h2><p>Siit saad avada ürituste ja piletite allikad. Avalike Tallinna ürituste automaatvoog kasutab Viidad andmeallikat. Facebooki link näidatakse ainult siis, kui avalikus kirjes on Facebooki originaallink. See ei ole Facebooki täielik API.</p><div class="more"><a target="_self" rel="noopener noreferrer" href="https://www.facebook.com/events/">Facebook Events ↗</a><a target="_self" rel="noopener noreferrer" href="https://fienta.com/et">Fienta ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.piletilevi.ee">Piletilevi ↗</a><a target="_self" rel="noopener noreferrer" href="https://viidad.ee/tallinn/events">Viidad ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.visittallinn.ee/est/külastaja/mida-teha/sündmused">Visit Tallinn ↗</a></div></section>
-<section id="labStories" class="lab-panel"><div class="eyebrow">NIGHTLY STORIES · EELVAADE</div><h2 class="lab-title">🎬 NIGHTLY <span>STORIES</span></h2><p class="lab-hint">Lühikesed ürituste kaardid. Need ei ole veel videod.</p><div id="labStoryCards" class="lab-cols"></div></section>
 <section id="labShare" class="lab-panel">
 <div class="eyebrow">JAGA OMA ÖÖD · NIGHTLY</div>
 <h2 class="lab-title">👥 KUTSU <span>SÕBRAD KAASA</span></h2>
@@ -308,7 +307,7 @@ function labRefreshExtra(){
  const upcoming=EVENTS.filter(e=>isNightlifeEvent(e)&&e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
  const tonight=upcoming.filter(e=>e.date===today());
  $('labTonight').innerHTML=tonight.slice(0,6).map(labMini).join('')||'<div class="lab-empty">Tänaseid üritusi automaatvoos ei leitud.</div>';
- $('labStoryCards').innerHTML=upcoming.slice(0,6).map(e=>'<article class="lab-mini lab-story"><div><div class="lab-label">NIGHTLY STORY</div><h3>'+esc(e.title)+'</h3><div class="meta">'+esc(e.date)+' · '+esc(e.venue||e.district)+'</div></div><a class="btn" href="'+(String(e.url||'').startsWith('https://')?esc(e.url):'#')+'" target="_blank" rel="noopener noreferrer">Ava ↗</a></article>').join('')||'<div class="lab-empty">Tulevasi üritusi ei leitud.</div>';
+
  const selector=$('labCommentEvent'),old=selector.value;
  selector.innerHTML='<option value="">Vali üritus</option>'+upcoming.slice(0,120).map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+'</option>').join('');
  if(old&&upcoming.some(e=>String(e.id)===old))selector.value=old;
