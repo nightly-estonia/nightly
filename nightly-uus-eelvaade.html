@@ -4,12 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="NIGHTLY">
-<link rel="manifest" href="./nightly-preview.webmanifest">
-<link rel="icon" type="image/svg+xml" href="./nightly-preview-icon.svg">
-<link rel="apple-touch-icon" href="./nightly-preview-icon.svg">
 <script>
 (function(){var now=new Date();var month=now.getMonth(),day=now.getDate();if(month===11||(month===0&&day<=6))document.documentElement.classList.add('nightly-christmas');})();
 </script>
@@ -107,14 +101,14 @@ header .nav a{padding:10px 2px;cursor:pointer}
 @media(max-width:850px){.lab-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.lab-cols,.lab-columns2{grid-template-columns:1fr}.lab-panel{padding:17px}}
 </style><style>
-#labInstall,#labShare{scroll-margin-top:135px}
-.lab-install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#labShare{scroll-margin-top:135px}
+
 .lab-notice{margin:12px 0;color:#e3c17b;font-size:13px;min-height:20px;line-height:1.55}
 .lab-small-note{font-size:12px;color:#b1a595;line-height:1.6}
-@media(max-width:600px){.lab-install-grid{grid-template-columns:1fr}}
+@media(max-width:600px){}
 </style></head>
 <body>
-<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="#labInstall">📱 Äpp</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<div class="previewStrip"><strong>✦ NIGHTLY UUENDUSE EELVAADE</strong> · Sama originaalne veebileht, kuus uut funktsiooni · Avalikku lehte ei ole muudetud</div><header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
 <div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
@@ -157,15 +151,6 @@ header .nav a{padding:10px 2px;cursor:pointer}
 <button class="lab-control on" id="labSharePage" type="button">↗ Jaga NIGHTLYt</button>
 <button class="lab-control" id="labCopyPage" type="button">🔗 Kopeeri NIGHTLY link</button>
 </div><div class="lab-notice" id="labShareStatus" role="status" aria-live="polite"></div></section>
-<section id="labInstall" class="lab-panel">
-<div class="eyebrow">NIGHTLY SINU TELEFONIS</div><h2 class="lab-title">📱 NIGHTLY <span>ÄPINA AVAKUVALE</span></h2>
-<p class="lab-hint">Lisa NIGHTLY eelvaate ikoon telefoni avakuvale, et see avaneks eraldi äpilaadses aknas. Vajalik on HTTPS ja toetatud brauser.</p>
-<div class="lab-install-grid">
-<div class="lab-mini"><h3>🍎 iPhone / Safari</h3><p class="lab-small-note">Ava see leht Safaris, vajuta <strong>Jaga</strong> ja vali <strong>Lisa avakuvale</strong>. Kinnita NIGHTLY ikoon.</p></div>
-<div class="lab-mini"><h3>🤖 Android / Chrome</h3><p class="lab-small-note">Vajuta allolevat nuppu või Chrome'i menüüst <strong>Install app / Add to Home screen</strong>, kui brauser seda pakub.</p><button class="lab-control on" id="labInstallButton" type="button" disabled>Kontrollin paigaldamist…</button></div>
-</div><div class="lab-notice" id="labInstallStatus" role="status" aria-live="polite"></div>
-<p class="lab-small-note">See on veebirakendus, mitte App Store'i või Google Play rakendus. Võrguühendus on ürituste uuenduste ja väliste kaartide jaoks vajalik.</p>
-</section>
 <section id="labComments" class="lab-panel"><div class="eyebrow">NIGHTLY COMMUNITY</div><h2 class="lab-title">💬 RÄÄGIME <span>ÖÖST</span></h2><p class="lab-hint">Ühine arutelu ning kommentaarid ürituste kohta. Prooviversioon salvestab kommentaarid ainult sinu brauserisse; teised neid ei näe. Ära lisa isikuandmeid.</p><div class="lab-columns2"><div class="lab-mini"><h3>🌙 Ühine kommentaaride sein</h3><div id="labGeneralList"></div><form class="lab-form" id="labGeneralForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div><div class="lab-mini"><h3>🎟 Ürituse arutelu</h3><select class="lab-input" id="labCommentEvent"><option value="">Vali üritus</option></select><div id="labEventList"></div><form class="lab-form" id="labEventForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div></div></section></main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
 <div id="detailOverlay" class="detailOverlay" role="dialog" aria-modal="true" aria-label="Ürituse detailid"><div class="detailPanel" id="detailPanel"><button class="closeDetail" id="closeDetail" aria-label="Sulge">×</button><div id="detailContent"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -356,20 +341,6 @@ function nightlyShareEvent(id){
 $('labSharePage').onclick=()=>nightlyShare('NIGHTLY – Tallinna üritused','Vaata NIGHTLY üritusi Tallinnas!',location.href.split('#')[0]);
 $('labCopyPage').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('labShareStatus').textContent='NIGHTLY link kopeeritud!'}catch(e){window.prompt('Kopeeri link:',location.href.split('#')[0])}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lab-share]');if(b){nightlyShareEvent(b.dataset.labShare)}});
-let nightlyInstallPrompt=null;
-const installBtn=$('labInstallButton'),installStatus=$('labInstallStatus');
-const isiOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
-installBtn.textContent='Lisa avakuvale';
-installBtn.disabled=false;
-installStatus.textContent=isiOS?'iPhone’is kasuta Safari jagamismenüüd → Lisa avakuvale.':'Kui installimise nupp ei avane, kasuta brauseri menüüd → Lisa avakuvale.';
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();nightlyInstallPrompt=event;installBtn.textContent='Paigalda NIGHTLY'});
-installBtn.onclick=async()=>{
- if(!nightlyInstallPrompt){installStatus.textContent=isiOS?'Safaris vajuta Jaga → Lisa avakuvale.':'Ava Chrome menüü ja vali Paigalda / Lisa avakuvale, kui see valik on saadaval.';return}
- const event=nightlyInstallPrompt;nightlyInstallPrompt=null;event.prompt();
- try{const response=await event.userChoice;installStatus.textContent=response.outcome==='accepted'?'Brauser võttis paigaldamise vastu.':'Paigaldamine jäi pooleli.';}catch(e){installStatus.textContent='Vaata brauseri installimise juhiseid.'}
-};
-window.addEventListener('appinstalled',()=>{installStatus.textContent='NIGHTLY lisati sinu seadmesse!';installBtn.disabled=true;installBtn.textContent='Paigaldatud'});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./nightly-preview-sw.js').catch(e=>console.warn('NIGHTLY offline registration unavailable',e)))}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-lab-fav]');if(f){const id=f.dataset.labFav;labSaved.favorites=labSaved.favorites.includes(id)?labSaved.favorites.filter(x=>x!==id):[...labSaved.favorites,id];labPersist();render();return}const d=e.target.closest('[data-lab-discuss]');if(d){$('labCommentEvent').value=d.dataset.labDiscuss;labCommentsDraw();$('labComments').scrollIntoView({behavior:'smooth'})}});
 function labNumericPrice(e){if(labIsFree(e))return 0;const m=String(e.price||'').match(/(?:€\s*|^|alates\s*|from\s*€\s*)(\d+(?:[.,]\d+)?)/i);return m?Number(m[1].replace(',','.')):null}
 function labSuggest(){
