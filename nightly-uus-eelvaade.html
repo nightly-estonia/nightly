@@ -316,7 +316,7 @@ function labNumericPrice(e){if(labIsFree(e))return 0;const m=String(e.price||'')
 function labSuggest(){
  const q=$('labWish').value.toLocaleLowerCase('et').trim();
  if(!q){$('labAnswer').textContent='Kirjuta soov või vali näide, näiteks „tasuta kontsert”.';$('labResults').innerHTML='';return}
- const budget=q.match(/(?:alla|kuni|max)\\s*(\\d{1,3})/);
+ const budget=q.match(/(?:alla|kuni|max)\s*(\d{1,3})/);
  const max=budget?Number(budget[1]):null;
  const now=today(),tomorrow=new Date(now+'T12:00:00');tomorrow.setDate(tomorrow.getDate()+1);
  const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
