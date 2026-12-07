@@ -45,7 +45,7 @@ textarea{min-height:120px;resize:vertical}.submit{background:var(--gold);border:
 <h2 class="section" id="tellimine">Saada koostöösoov</h2>
 <p class="note"><strong>Praegu on avatud ainult päringud.</strong> Ühegi nupu vajutamine ei võta raha ega käivita tellimust. Hinnad on esialgsed näidispakkumised; tingimused ja arveldamine kinnitatakse koos täiskasvanud vastutajaga enne koostööd. Alkoholile, hasartmängudele või muule alaealistele sobimatule reklaamile pakkumisi ei võeta.</p>
 <div class="formwrap">
-<form name="nightly-reklaam" method="POST" action="/koostoo-aitah.html" data-netlify="true" netlify-honeypot="robot-valja">
+<form name="nightly-reklaam" method="POST" action="/" data-netlify="true" netlify-honeypot="robot-valja">
 <input type="hidden" name="form-name" value="nightly-reklaam">
 <p hidden><label>Jäta see väli tühjaks <input name="robot-valja"></label></p>
 <div class="field"><label for="eesnimi">Eesnimi *</label><input id="eesnimi" name="eesnimi" maxlength="80" required autocomplete="given-name"></div>
@@ -58,7 +58,7 @@ textarea{min-height:120px;resize:vertical}.submit{background:var(--gold);border:
 <div class="field wide fine" id="hinnaKokkuvote" aria-live="polite">Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.</div>
 <div class="field wide"><label for="kirjeldus">Miks soovid NIGHTLYs reklaami? *</label><textarea id="kirjeldus" name="kirjeldus" maxlength="2000" required placeholder="Kirjelda oma äri või üritust, millist reklaami soovid ja miks seda vajad."></textarea></div>
 <div class="field wide fine">Päringu andmeid kasutatakse ainult sinu koostöösoovi läbivaatamiseks ja sellele vastamiseks. Päring ei ole tasuline tellimus. Ära lisa makseandmeid.</div>
-<button class="submit wide" type="submit">Saada reklaamipäring</button>
+<button class="submit wide" type="submit">Saada päring</button>
 </form>
 </div>
 <footer>© NIGHTLY • YOUR CITY. YOUR NIGHT. • Reklaami pakkumised vajavad eelnevat kinnitamist.</footer>
@@ -87,71 +87,52 @@ pakett.addEventListener('change',update);kestus.addEventListener('change',update
 })();
 </script>
 <script>
-/* NIGHTLY cooperation submissions: Netlify Forms first, Gmail fallback if service unavailable. */
+/* NIGHTLY Netlify Forms – AJAX, no redirects and no third-party form endpoint. */
 (function(){
-const form=document.querySelector('form[name="nightly-reklaam"]');
-if(!form)return;
-const button=form.querySelector('button[type="submit"]');
-const fallback=document.createElement('button');
-fallback.type='button';fallback.textContent='✉ Ava päring Gmailis';
-fallback.style.cssText='display:none;margin-top:8px;width:100%;padding:13px;border:1px solid #e3c17b;border-radius:10px;background:#28221b;color:#e3c17b;font-weight:700;cursor:pointer';
-const copy=document.createElement('button');
-copy.type='button';copy.textContent='Kopeeri päringu tekst';
-copy.style.cssText=fallback.style.cssText;
-const status=document.createElement('div');
-status.id='nightlySubmitStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.style.cssText='margin-top:12px;padding:12px;border:1px solid #8a6743;border-radius:10px;color:#e3c17b;line-height:1.55;display:none';
-button.insertAdjacentElement('afterend',status);
-status.insertAdjacentElement('afterend',copy);
-copy.insertAdjacentElement('afterend',fallback);
-let lastMessage='';
-function show(message){status.textContent=message;status.style.display='block';}
-function build(){
- const data=new FormData(form),value=k=>String(data.get(k)||'').trim();
- const rate={'Esiletõstmine – 20 €/kuu':20,'Bänner – 35 €/kuu':35,'Üritus ja Instagram – 50 €/kuu':50}[value('pakett')];
- const months=value('kestus')==='Oma valik'?Number(value('oma_kestus_kuudes')):({'1 kuu':1,'6 kuud':6,'12 kuud':12})[value('kestus')];
- return ['NIGHTLY REKLAAMIPÄRING','',
- 'Eesnimi: '+value('eesnimi'),'Perekonnanimi: '+value('perekonnanimi'),
- 'E-post: '+value('email'),'Ettevõte / üritus: '+value('ettevote'),
- 'Pakett: '+value('pakett'),'Kestus: '+(value('kestus')==='Oma valik'?months+' kuud':value('kestus')),
- 'Hinnanguline hind: '+(rate&&Number.isInteger(months)&&months>0?(rate*months)+' €':'kokkuleppel'),
- '','Selgitus:',value('kirjeldus'),'','Päring ei ole siduv tellimus.'].join('\n');
-}
-function gmail(){
- const m=lastMessage||build();
- const url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('tarbejakob@gmail.com')+'&su='+encodeURIComponent('NIGHTLY – reklaamipäring')+'&body='+encodeURIComponent(m);
- const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove();
- show('Gmaili kiri avatakse. Päring saadetakse alles siis, kui vajutad Gmailis „Saada”. Kui Gmail ei avane, kopeeri päringu tekst.');
-}
-fallback.addEventListener('click',gmail);
-copy.addEventListener('click',async()=>{
- const m=lastMessage||build();
- try{await navigator.clipboard.writeText(m);show('Päringu tekst kopeeritud. Kleebi see e-kirja ja saada aadressile tarbejakob@gmail.com.')}
- catch(err){const box=document.createElement('textarea');box.value=m;box.style.cssText='width:100%;min-height:180px;margin-top:8px';status.textContent='Vali ja kopeeri allolev tekst käsitsi:';status.append(box);status.style.display='block';box.select();}
-});
-form.addEventListener('submit',async e=>{
- e.preventDefault();
- if(!form.reportValidity())return;
- lastMessage=build();
- button.disabled=true;button.textContent='Saadan päringut…';
- show('Saadan päringut NIGHTLY vormiteenuse kaudu…');
- const payload=new URLSearchParams(new FormData(form));
- payload.set('form-name','nightly-reklaam');
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),12000);
- try{
- const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:payload.toString(),signal:controller.signal});
- if(!response.ok)throw Error('HTTP '+response.status);
- show('Päringu vorm võeti veebiteenuse poolt vastu. See ei kinnita veel e-kirja kohaletoimetamist; NIGHTLY võtab sinuga ühendust, kui päring jõudis kohale.');
- button.textContent='Päring vastu võetud';
- fallback.style.display='none';copy.style.display='none';
- form.reset();
- const summary=document.getElementById('hinnaKokkuvote');if(summary)summary.textContent='Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.';
- }catch(err){
- show('Automaatne saatmine ei õnnestunud. Sinu sisestatud andmed on alles. Ava valmis päring Gmailis või kopeeri tekst ja saada aadressile tarbejakob@gmail.com.');
- fallback.style.display='block';copy.style.display='block';
- button.disabled=false;button.textContent='Proovi uuesti saata';
- }finally{clearTimeout(timeout);}
-});
+ const form=document.querySelector('form[name="nightly-reklaam"]');
+ if(!form)return;
+ const button=form.querySelector('button[type="submit"]');
+ const status=document.createElement('div');
+ status.id='nightlySubmitStatus';
+ status.setAttribute('role','status');
+ status.setAttribute('aria-live','polite');
+ status.style.cssText='display:none;margin-top:12px;padding:14px;border:1px solid #8a6743;border-radius:10px;color:#e3c17b;line-height:1.55';
+ button.insertAdjacentElement('afterend',status);
+ let sending=false;
+ function show(message){status.textContent=message;status.style.display='block';}
+ form.addEventListener('submit',async function(event){
+  event.preventDefault();
+  if(sending||!form.reportValidity())return;
+  sending=true;
+  button.disabled=true;
+  button.textContent='Päringut saadetakse…';
+  show('Päringut saadetakse…');
+  const data=new FormData(form);
+  data.set('form-name','nightly-reklaam');
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+   const response=await fetch('/',{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams(data).toString(),
+    signal:controller.signal
+   });
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   show('Päring on saadetud! Võtame sinuga ühendust.');
+   button.textContent='Päring on saadetud';
+   form.reset();
+   const custom=document.getElementById('omaKestusVali');
+   if(custom){custom.hidden=true;custom.style.display='none';}
+   const info=document.getElementById('hinnaKokkuvote');
+   if(info)info.textContent='Vali reklaamipakett ja kestus, et näha hinnangulist koguhinda.';
+  }catch(error){
+   show('Päringut ei õnnestunud saata. Sinu sisestatud andmed on alles. Palun proovi uuesti.');
+   button.disabled=false;
+   button.textContent='Saada päring';
+   sending=false;
+  }finally{clearTimeout(timeout);}
+ });
 })();
 </script></body>
 </html>
