@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T06:56:24.659709+00:00",
+  "updatedAt": "2026-12-08T14:06:24.519594+00:00",
   "source": "Viidad + SKENE.INFO + Apify Facebook public Tallinn event listings",
   "events": [
     {
@@ -1021,6 +1021,23 @@
       "price": "price unknown",
       "url": "https://allevents.in/tallinn/winter-wonderland-jazz-and-christmas-standards/200031176063716",
       "seller": "AllEvents Tallinn",
+      "age": "Kontrolli korraldajalt",
+      "directTicket": false,
+      "soldOut": false,
+      "unverified": true
+    },
+    {
+      "id": 3740349900,
+      "title": "Karaoke + Saun + baar @Heldeke!",
+      "date": "2026-12-19",
+      "time": "17:00",
+      "venue": "Heldeke!",
+      "address": "Tööstuse 13, 10413 Tallinn, Harju maakond",
+      "district": "Kesklinn",
+      "category": "Ööklubi",
+      "price": "€3",
+      "url": "https://fienta.com/et/karaoka-sauna-bar-heldeke-221669",
+      "seller": "Fienta",
       "age": "Kontrolli korraldajalt",
       "directTicket": false,
       "soldOut": false,
