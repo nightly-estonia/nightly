@@ -8,9 +8,9 @@
 (function(){var now=new Date();var month=now.getMonth(),day=now.getDate();if(month===11||(month===0&&day<=6))document.documentElement.classList.add('nightly-christmas');})();
 </script>
 <meta name="description" content="NIGHTLY – Tallinna peod, kontserdid ja festivalid. Leia Tallinna üritusi, vaata detaile ja ava asukoht Google Mapsis.">
-<title>Tallinna üritused, kontserdid ja festivalid | NIGHTLY</title>
-<link rel="canonical" href="https://nightlyest.netlify.app/">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<title>NIGHTLY – Tallinna üritused, kontserdid ja festivalid</title>
+
+<meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="et_EE">
 <meta property="og:site_name" content="NIGHTLY">
@@ -72,18 +72,185 @@ header .nav a{padding:10px 2px;cursor:pointer}
 <style>
 #mapFallback{display:none;height:380px;width:100%;border:0;background:#252525}
 </style>
-</head>
+<style>
+/* NIGHTLY original-layout preview extensions */
+.previewStrip{padding:10px 24px;text-align:center;background:#291f13;border-bottom:1px solid #9a783e;color:#ead3a5;font-size:12px}
+.previewStrip strong{color:#f4d18a}
+.lab-panel{margin:28px 0;padding:24px;border:1px solid #4d3e2d;border-radius:20px;background:linear-gradient(140deg,#1d1b1e,#111114)}
+.lab-title{font-size:clamp(23px,3vw,31px);letter-spacing:-.04em;margin:0 0 8px}
+.lab-title span{color:var(--gold)}
+.lab-hint{font-size:13px;color:var(--muted);line-height:1.55}
+.lab-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:17px 0}
+.lab-mini{background:#161619;border:1px solid #393127;border-radius:14px;padding:17px;min-width:0}
+.lab-mini strong{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.lab-mini .meta{margin:9px 0}
+.lab-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.lab-control{border:1px solid #746041;color:var(--gold);border-radius:11px;background:#1a1819;padding:12px 14px;font-weight:700}
+.lab-control.on{background:var(--gold);color:#17120c}
+.lab-favorite{border:1px solid #786440;color:var(--gold);background:#201c1a;border-radius:9px;padding:10px;margin-top:8px;width:100%;font-weight:700}
+.lab-favorite.on{background:#45301f}
+.lab-comment{padding:12px 0;border-bottom:1px solid #42382d;overflow-wrap:anywhere}
+.lab-comment p{white-space:pre-wrap;color:#d9d4ca}
+.lab-form{display:grid;gap:10px;margin-top:16px}
+.lab-input{width:100%;background:#151519;border:1px solid #514435;color:white;padding:13px;border-radius:10px;font:inherit}
+.lab-form textarea{min-height:80px;resize:vertical}
+.lab-columns2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+.lab-label{color:var(--gold);font-size:11px;letter-spacing:.13em;font-weight:800}
+.lab-empty{color:var(--muted);border:1px dashed #514335;border-radius:10px;padding:18px;font-size:13px}
+@media(max-width:850px){.lab-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lab-cols,.lab-columns2{grid-template-columns:1fr}.lab-panel{padding:17px}}
+</style><style>
+#labShare{scroll-margin-top:135px}
+
+.lab-notice{margin:12px 0;color:#e3c17b;font-size:13px;min-height:20px;line-height:1.55}
+.lab-small-note{font-size:12px;color:#b1a595;line-height:1.6}
+@media(max-width:600px){}
+</style><style>
+.nightly-service{scroll-margin-top:135px}
+.nightly-service-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:17px 0 8px}
+.nightly-service-form label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:12px;color:#d4be95;font-weight:650}
+.nightly-service-form input,.nightly-service-form select,.nightly-service-form textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #665138;border-radius:10px;background:#100f12;color:#f5ebd9;padding:12px;font:inherit;font-size:14px}
+.nightly-service-form input:focus-visible,.nightly-service-form select:focus-visible,.nightly-service-form textarea:focus-visible,.nightly-faq summary:focus-visible{outline:2px solid #e3c17b;outline-offset:2px}
+.nightly-form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.nightly-form-status{color:#e3c17b;font-size:13px;line-height:1.55;min-height:18px}
+.nightly-faq{display:grid;gap:10px;margin-top:18px}
+.nightly-faq details{border:1px solid #493b2b;border-radius:11px;background:#171517;padding:14px}
+.nightly-faq summary{cursor:pointer;font-size:14px;font-weight:700;color:#e3c17b}
+.nightly-faq details p{color:#c4bcb0;font-size:13px;line-height:1.65;margin:10px 0 0}
+.nightly-link{color:#e3c17b;text-decoration:underline}
+
+
+@media(max-width:680px){.nightly-service-form,.nightly-service-form label[style*="grid-column"]{grid-column:1/-1}}
+@media(max-width:440px){.nightly-service-form,}
+</style></head>
 <body>
-<header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="/koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#lisa-uritus">Lisa üritus</a><a href="#abi">Abi</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
-<main class="main" id="uritused">
+<main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
+<div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
+<h2 class="lab-title" style="font-size:clamp(28px,5vw,43px)">EI TEA, <span>KUHU MINNA?</span></h2>
+<p class="lab-hint">Kirjelda, millist õhtut soovid. NIGHTLY otsib sinu eelistustega sobivad päris üritused ja näitab, miks need sobivad.</p>
+<div class="lab-controls" style="align-items:stretch">
+<input class="lab-input" id="labWish" style="flex:1;min-width:200px;font-size:15px" aria-label="Kirjelda soovitud üritust" placeholder="Näiteks: tahan homme odavat house-pidu">
+<button class="lab-control on" id="labFind" type="button" style="font-size:14px">✨ Leia mulle üritus</button>
+</div>
+<div class="lab-controls" id="labPrompts">
+<button type="button" class="lab-control" data-lab-prompt="Täna DJ-pidu">🔥 Täna DJ-pidu</button>
+<button type="button" class="lab-control" data-lab-prompt="Tasuta kontsert">🎟 Tasuta kontsert</button>
+<button type="button" class="lab-control" data-lab-prompt="Homme kontsert alla 20 euro">💶 Homme alla 20 €</button>
+<button type="button" class="lab-control" data-lab-prompt="Nädalavahetusel Põhja-Tallinnas">📍 Nädalavahetusel</button>
+</div>
+<div class="lab-hint" id="labAnswer" role="status" aria-live="polite">💬 Kirjuta oma soov või vali üks näide. Sündmused tulevad NIGHTLY ürituste loendist.</div>
+<div class="lab-cols" id="labResults"></div>
+<p class="lab-hint" style="font-size:11px">Prooviversiooni soovitaja on nutikas otsingureeglistik, mitte ühendatud AI-mudel. Päris AI-vestlus vajab turvalist serveriühendust.</p>
+</section>
+
 <div class="toolbar"><input class="control" id="search" placeholder="⌕  Otsi üritust, artisti või klubi"><select class="control" id="district"><option value="">Kõik linnaosad</option></select><input class="control" type="date" id="date" aria-label="Kuupäev"><select class="control" id="age"><option value="">Iga vanusepiirang</option><option value="18+">18+</option><option value="muu">Muud / teadmata</option></select><button class="reset" id="reset">Tühjenda</button></div>
-<div class="chips" id="chips"></div>
+<section id="labTrending" class="lab-panel">
+ <div class="eyebrow">NIGHTLY · TÄNA</div>
+ <h2 class="lab-title">🔥 TRENDING <span>TONIGHT</span></h2>
+ <p class="lab-hint">Täna toimuvad üritused. Populaarsuse pingerea jaoks on hiljem vaja päris statistikat.</p>
+ <div id="labTonight" class="lab-cols"><div class="lab-empty">Laen üritusi…</div></div>
+ </section>
+ <div class="lab-controls"><button class="lab-control" type="button" id="labFree">🎟 Ainult tasuta üritused</button><button class="lab-control" type="button" id="labOnlyFav">❤️ Ainult lemmikud</button></div><div class="chips" id="chips"></div>
 <div class="sectionline"><h2>AVASTA <span style="color:var(--gold)">ÜRITUSI</span></h2><span class="count" id="count"></span></div>
 <div class="layout"><div class="cards" id="cards"></div><aside class="mapcard" id="kaart"><div class="maptitle"><h2><span>✦</span> TALLINNA KAART</h2><span class="eyebrow">PÄRIS KAART</span></div><div class="tabs"><button id="allTab" class="active" type="button">Tallinna kaart</button><button id="googleTab" type="button">Valitud üritus</button></div><div class="mapWrap" style="position:relative"><div id="allMap" style="pointer-events:none" aria-label="Tallinna ürituste asukohtade kaart"></div><iframe id="mapFallback" style="display:block" referrerpolicy="no-referrer-when-downgrade" title="Tallinna kaart" loading="lazy" src="https://maps.google.com/maps?q=Tallinn%2C%20Estonia&z=11&output=embed"></iframe><iframe id="googleFrame" title="Google Mapsi asukoht" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div id="mapMsg" class="mapmsg"></div></div><div class="mapbottom"><p class="mapinfo" id="mapStatus">Tallinna kaart. Kui kaarditeenus on brauseris blokeeritud, kasuta nuppu „Ava Google Maps”.</p><div class="mapactions"><a class="btn" id="openGoogle" href="https://www.google.com/maps/search/?api=1&query=Tallinn%2C%20Estonia" target="_self" rel="noopener noreferrer">Ava Google Maps ↗</a><a class="btn" id="routeGoogle" target="_self" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=Tallinn">Teekond ↗</a></div><div class="locationbuttons" id="locations"></div></div></aside></div>
 <p class="disclaimer">NIGHTLY kasutab avalikke üritusteallikaid; see on prototüüp, mitte reaalajas piletite saadavuse garantii. Google Maps kuvab Tallinna ja valitud ürituse asukohta ilma API võtmeta. Tallinna kaart kuvab Google Mapsi manustatud vaadet; asukohtade valik asub kaardi all. Kui väliseid kaarte blokeeritakse, saab kaardi avada otse Google Mapsis. Asukohaandmed tuvastatakse avaliku geokodeerimisteenusega ning osa ebatäpse aadressiga üritusi võib olla ilma markerita.</p>
 <p id="fbSyncStatus" style="font-size:12px;opacity:.75;margin:12px 0">Tallinna ürituste automaatvoogu laaditakse…</p>
 <section id="allikad" class="sourcesSection"><h2>Ürituste allikad</h2><p>Siit saad avada ürituste ja piletite allikad. Avalike Tallinna ürituste automaatvoog kasutab Viidad andmeallikat. Facebooki link näidatakse ainult siis, kui avalikus kirjes on Facebooki originaallink. See ei ole Facebooki täielik API.</p><div class="more"><a target="_self" rel="noopener noreferrer" href="https://www.facebook.com/events/">Facebook Events ↗</a><a target="_self" rel="noopener noreferrer" href="https://fienta.com/et">Fienta ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.piletilevi.ee">Piletilevi ↗</a><a target="_self" rel="noopener noreferrer" href="https://viidad.ee/tallinn/events">Viidad ↗</a><a target="_self" rel="noopener noreferrer" href="https://www.visittallinn.ee/est/külastaja/mida-teha/sündmused">Visit Tallinn ↗</a></div></section>
+<section id="labShare" class="lab-panel">
+<div class="eyebrow">JAGA OMA ÖÖD · NIGHTLY</div>
+<h2 class="lab-title">👥 KUTSU <span>SÕBRAD KAASA</span></h2>
+<p class="lab-hint">Jaga NIGHTLYt või konkreetset üritust telefoni jagamismenüüst. Jagatav ürituselink viib korraldaja lehele.</p>
+<div class="lab-controls">
+<button class="lab-control on" id="labSharePage" type="button">↗ Jaga NIGHTLYt</button>
+<button class="lab-control" id="labCopyPage" type="button">🔗 Kopeeri NIGHTLY link</button>
+</div><div class="lab-notice" id="labShareStatus" role="status" aria-live="polite"></div></section>
+<section id="labComments" class="lab-panel"><div class="eyebrow">NIGHTLY COMMUNITY</div><h2 class="lab-title">💬 RÄÄGIME <span>ÖÖST</span></h2><p class="lab-hint">Ühine arutelu ning kommentaarid ürituste kohta. Prooviversioon salvestab kommentaarid ainult sinu brauserisse; teised neid ei näe. Ära lisa isikuandmeid.</p><div class="lab-columns2"><div class="lab-mini"><h3>🌙 Ühine kommentaaride sein</h3><div id="labGeneralList"></div><form class="lab-form" id="labGeneralForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div><div class="lab-mini"><h3>🎟 Ürituse arutelu</h3><select class="lab-input" id="labCommentEvent"><option value="">Vali üritus</option></select><div id="labEventList"></div><form class="lab-form" id="labEventForm"><input class="lab-input" name="nick" maxlength="24" required placeholder="Hüüdnimi"><textarea class="lab-input" name="message" maxlength="500" required placeholder="Kirjuta kommentaar"></textarea><button class="lab-control on" type="submit">Saada kommentaar</button></form></div></div></section><section id="meist" class="lab-panel" aria-labelledby="meist-pealkiri" style="scroll-margin-top:135px;border-color:#795c35;background:linear-gradient(135deg,#1d1915 0%,#111114 74%)">
+  <div class="eyebrow">MEIST · NIGHTLY ESTONIA</div>
+  <h2 id="meist-pealkiri" class="lab-title">MIS ON <span>NIGHTLY?</span></h2>
+  <p class="lab-hint" style="font-size:clamp(15px,2.1vw,18px);line-height:1.75;max-width:780px">NIGHTLY on Tallinna õhtuste ja öiste ürituste avastamiseks loodud veebileht. Soovime, et hea kontserdi, DJ-õhtu, festivali või klubiürituse leidmine oleks kiire, lihtne ja mugav.</p>
+  <div class="lab-columns2" style="margin-top:22px">
+    <article class="lab-mini"><div class="lab-label">01 · KES ME OLEME?</div>
+      <h3>Inimesed, kellele läheb korda Tallinna ööelu.</h3>
+      <p class="lab-hint">NIGHTLY on sõltumatu veebiprojekt, mille idee on tuua linna põnevamad õhtused sündmused ühte kohta. Keskendume eelkõige Tallinnale ning sellele, et sündmusi oleks lihtne avastada.</p>
+    </article>
+    <article class="lab-mini"><div class="lab-label">02 · MIKS ME NIGHTLY LÕIME?</div>
+      <h3>Sest hea õhtu ei peaks algama lõputu otsimisega.</h3>
+      <p class="lab-hint">Ürituste info on laiali erinevatel lehtedel ja kanalites. Tahtsime luua koha, kust saad kiiresti vaadata, mis toimub täna, homme või nädalavahetusel, ja leida just enda maitsele sobiva sündmuse.</p>
+    </article>
+  </div>
+  <div class="lab-mini" style="margin-top:16px">
+    <div class="lab-label">03 · MEIE EESMÄRK</div>
+    <h3>Rohkem avastamist. Vähem otsimist.</h3>
+    <p class="lab-hint">NIGHTLY aitab tutvuda Tallinna üritustega, filtreerida valikuid kuupäeva, asukoha ja sündmuse tüübi järgi ning liikuda edasi korraldaja ametliku info või piletimüügi juurde. Töötame selle nimel, et lehte oleks aina mugavam kasutada.</p>
+    <p class="lab-hint" style="margin-top:12px">Oled ürituse korraldaja või soovid meiega koostööd teha? <a href="./koostoo.html" style="color:#e3c17b;text-decoration:underline">Vaata koostöövõimalusi</a>.</p>
+  </div>
+  <p class="lab-small-note" style="margin-top:16px">NIGHTLY on ürituste avastamise keskkond. Ürituste toimumise, piletite ja tingimuste lõplikku infot kontrolli alati korraldaja lehelt.</p>
+</section>
+
+<section id="lisa-uritus" class="lab-panel nightly-service" aria-labelledby="n-add-heading">
+ <div class="eyebrow">KORRALDAJATELE · NIGHTLY</div>
+ <h2 class="lab-title" id="n-add-heading">🎟 LISA OMA <span>ÜRITUS</span></h2>
+ <p class="lab-hint">Korraldad Tallinnas kontserti, DJ-õhtut, festivali või ööklubiüritust? Saada meile oma ürituse andmed. Päring saadetakse NIGHTLY vormi kaudu. Ürituse avaldame pärast andmete kontrollimist.</p>
+ <form id="nightlyAddEvent" class="nightly-service-form" name="nightly-lisa-uritus" method="POST" action="/" data-netlify="true" netlify-honeypot="robot-valja"><input type="hidden" name="form-name" value="nightly-lisa-uritus"><p hidden><label>Jäta tühjaks <input name="robot-valja"></label></p>
+  <label>Ürituse nimi *<input name="name" required maxlength="120" placeholder="Näiteks: Friday Night DJ"></label>
+  <label>Kuupäev *<input name="date" type="date" required></label>
+  <label>Algusaeg<input name="time" type="time"></label>
+  <label>Asukoht *<input name="venue" required maxlength="120" placeholder="Klubi, kontserdipaik…"></label>
+  <label>Korraldaja e-post *<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="nimi@ettevote.ee"></label>
+  <label>Ürituse ametlik link *<input name="url" type="url" required pattern="https://.*" placeholder="https://…"></label>
+  <label style="grid-column:1/-1">Lisainfo<textarea name="details" maxlength="1600" rows="3" placeholder="Piletihind, vanusepiirang, kirjeldus…"></textarea></label>
+  <div class="nightly-form-actions"><button type="submit" class="lab-control on">Saada ürituse päring</button><button type="button" class="lab-control" data-copy-form="nightlyAddEvent">Kopeeri päring</button></div>
+ </form>
+ <p class="nightly-form-status" id="nightlyAddStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="abi" class="lab-panel nightly-service">
+ <div class="eyebrow">ABIKESKUS · NIGHTLY</div><h2 class="lab-title">❓ KORDUMA KIPPUVAD <span>KÜSIMUSED</span></h2>
+ <div class="nightly-faq">
+  <details><summary>Kas NIGHTLY kasutamine on tasuta?</summary><p>Jah, NIGHTLYs ürituste otsimine ja avastamine on tasuta. Üritusele sissepääs või pilet võib olla tasuline.</p></details>
+  <details><summary>Kust ürituste info tuleb?</summary><p>NIGHTLY koondab avalikest ürituseallikatest infot. Andmed võivad muutuda, seepärast kontrolli enne minekut korraldaja ametlikult lehelt kuupäeva, asukohta, vanusepiirangut ja piletihinda.</p></details>
+  <details><summary>Kas NIGHTLY müüb pileteid?</summary><p>Ei. Ürituse juurest liigud piletimüüja või korraldaja lehele, kus kehtivad nende tingimused.</p></details>
+  <details><summary>Kuidas lisada oma üritus?</summary><p>Kasuta jaotist „Lisa oma üritus”. Täida ürituse lisamise vorm ja saada see NIGHTLYle.</p></details>
+  <details><summary>Kas kommentaare näevad kõik?</summary><p>Veel mitte. Prooviversiooni kommentaarid ja lemmikud salvestatakse ainult sinu seadme brauserisse. Avalikeks aruteludeks on vaja eraldi serverit ja modereerimist.</p></details>
+  <details><summary>Miks mõni üritus puudub või on vale infoga?</summary><p>Korraldajad võivad infot muuta ning kõik sündmused ei pruugi jõuda meie andmeallikatesse. Saad probleemist teatada alloleva vormiga.</p></details>
+ </div>
+</section>
+<section id="kontakt" class="lab-panel nightly-service">
+ <div class="eyebrow">RÄÄGIME · NIGHTLY</div><h2 class="lab-title">📩 VÕTA MEIEGA <span>ÜHENDUST</span></h2>
+ <p class="lab-hint">On küsimus, idee, koostööpakkumine või soovid midagi parandada? Kirjuta NIGHTLYle.</p>
+ <p class="lab-hint">E-post: <a href="mailto:tarbejakob@gmail.com" class="nightly-link">tarbejakob@gmail.com</a> · <a href="./koostoo.html" class="nightly-link">Koostöövõimalused</a></p>
+ <form id="nightlyContactForm" class="nightly-service-form" name="nightly-kontakt" method="POST" action="/" data-netlify="true" netlify-honeypot="robot-valja"><input type="hidden" name="form-name" value="nightly-kontakt"><p hidden><label>Jäta tühjaks <input name="robot-valja"></label></p>
+  <label>Sinu nimi *<input name="name" maxlength="100" required autocomplete="name"></label>
+  <label>E-post *<input name="email" type="email" maxlength="160" required autocomplete="email"></label>
+  <label style="grid-column:1/-1">Sõnum *<textarea name="message" maxlength="2000" rows="4" required placeholder="Kirjuta oma sõnum…"></textarea></label>
+  <div class="nightly-form-actions"><button type="submit" class="lab-control on">Saada sõnum</button><button type="button" class="lab-control" data-copy-form="nightlyContactForm">Kopeeri sõnum</button></div>
+ </form>
+ <p class="nightly-form-status" id="nightlyContactStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="teata-veast" class="lab-panel nightly-service">
+ <div class="eyebrow">AITA MEIL PAREMAKS SAADA</div><h2 class="lab-title">🚩 TEATA VIGASEST <span>ÜRITUSEST</span></h2>
+ <p class="lab-hint">Vale kuupäev, piletihind, asukoht või katkine link? Täida vorm ja saada veateade NIGHTLYle.</p>
+ <form id="nightlyReportForm" class="nightly-service-form" name="nightly-veateade" method="POST" action="/" data-netlify="true" netlify-honeypot="robot-valja"><input type="hidden" name="form-name" value="nightly-veateade"><p hidden><label>Jäta tühjaks <input name="robot-valja"></label></p>
+  <label>Ürituse nimi või link *<input name="event" required maxlength="300" placeholder="Ürituse nimi või https://…"></label>
+  <label>Mis on valesti? *<select name="issue" required><option value="">Vali põhjus</option><option>Vale kuupäev / kellaaeg</option><option>Vale asukoht</option><option>Vale piletihind</option><option>Link ei tööta</option><option>Üritus on tühistatud</option><option>Muu probleem</option></select></label>
+  <label style="grid-column:1/-1">Täpsustus<textarea name="details" maxlength="1500" rows="3" placeholder="Kirjelda probleemi ja võimalusel lisa õige info…"></textarea></label>
+  <label>Sinu e-post (valikuline)<input name="email" type="email" maxlength="160" autocomplete="email"></label>
+  <div class="nightly-form-actions"><button type="submit" class="lab-control on">Saada veateade</button><button type="button" class="lab-control" data-copy-form="nightlyReportForm">Kopeeri veateade</button></div>
+ </form>
+ <p class="nightly-form-status" id="nightlyReportStatus" role="status" aria-live="polite"></p>
+</section>
+<section id="privaatsus" class="lab-panel nightly-service">
+ <div class="eyebrow">LÄBIPAISTVUS · NIGHTLY</div><h2 class="lab-title">🔒 PRIVAATSUS<span>TEAVE</span></h2>
+ <p class="lab-hint">See teave kirjeldab NIGHTLY veebilehe andmekasutust. Andmekaitse tingimused tuleb enne avaldamist üle vaadata ja vajadusel täiendada.</p>
+ <div class="nightly-faq">
+  <details open><summary>Milliseid andmeid see katseversioon salvestab?</summary><p>Veebileht kasutab brauseri kohalikku salvestusruumi lemmikute, kommentaaride ja sinu brauseris toimunud statistikanäitajate jaoks. Teistel külastajatel pole neile andmetele ligipääsu.</p></details>
+  <details><summary>Mis juhtub vormide täitmisel?</summary><p>Ürituse lisamise, kontakti ja veast teatamise vormid edastavad sinu sisestatud andmed Netlify Forms teenusesse. Saadetud päringud töödeldakse Netlify Forms teenuses ning nendele juurdepääsu omab NIGHTLY haldaja.</p></details>
+  <details><summary>Kas kasutame välisteenuseid?</summary><p>Lehel võib kasutada kaardi- ja ürituseallikate teenuseid ning väliseid piletilinke. Nende avamisel võivad kehtida vastavate teenusepakkujate küpsiste ja andmekaitse tingimused. GitHub Pagesi majutamine võib kaasa tuua tehnilise päringulogimise teenusepakkuja poolt.</p></details>
+  <details><summary>Kuidas andmeid eemaldada?</summary><p>Lemmikute, kommentaaride ja kohaliku statistika eemaldamiseks kustuta selle lehe veebisaidi andmed oma brauseri seadetes. Vormidega saadetud andmete kohta kirjuta aadressil <a href="mailto:tarbejakob@gmail.com" class="nightly-link">tarbejakob@gmail.com</a>.</p></details>
+ </div>
+</section>
 </main><footer><strong>NIGHTLY.</strong><span>YOUR CITY. YOUR NIGHT. · Tallinn · 2026</span></footer>
 <div id="detailOverlay" class="detailOverlay" role="dialog" aria-modal="true" aria-label="Ürituse detailid"><div class="detailPanel" id="detailPanel"><button class="closeDetail" id="closeDetail" aria-label="Sulge">×</button><div id="detailContent"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -122,12 +289,19 @@ function isNightlifeEvent(e){
   if(/^\d{2}:\d{2}$/.test(e.time||'') && e.time<'17:00')return false;
   return true;
 }
-function filtered(){const term=$('search').value.toLowerCase().trim(),district=$('district').value,day=$('date').value,age=$('age').value;return EVENTS.filter(e=>isNightlifeEvent(e)&&e.date>=today()&&(!term||[e.title,e.venue,e.address,e.district,e.category].join(' ').toLowerCase().includes(term))&&(!district||e.district===district)&&(!selectedCategory||e.category===selectedCategory)&&(!day||e.date===day)&&(!age||(age==='18+'?e.age==='18+':e.age!=='18+'))).sort((a,b)=>((a.date+' '+(a.time||'99:99')).localeCompare(b.date+' '+(b.time||'99:99'))))}
+const labKey='nightly-integrated-preview-v1';
+let labSaved={favorites:[],comments:[]},labFreeOnly=false,labFavOnly=false;
+try{labSaved={...labSaved,...JSON.parse(localStorage.getItem(labKey)||'{}')}}catch(e){}
+if(!Array.isArray(labSaved.favorites))labSaved.favorites=[];
+if(!Array.isArray(labSaved.comments))labSaved.comments=[];
+const labPersist=()=>{try{localStorage.setItem(labKey,JSON.stringify(labSaved))}catch(e){}};
+const labIsFree=e=>/^(tasuta|free|0 ?€|€ ?0|from €0|alates 0 ?€)(?:\s|$)/i.test(String(e.price||'').trim());
+function filtered(){const term=$('search').value.toLowerCase().trim(),district=$('district').value,day=$('date').value,age=$('age').value;return EVENTS.filter(e=>isNightlifeEvent(e)&&e.date>=today()&&(!term||[e.title,e.venue,e.address,e.district,e.category].join(' ').toLowerCase().includes(term))&&(!district||e.district===district)&&(!selectedCategory||e.category===selectedCategory)&&(!day||e.date===day)&&(!age||(age==='18+'?e.age==='18+':e.age!=='18+'))).filter(e=>(!labFreeOnly||labIsFree(e))&&(!labFavOnly||labSaved.favorites.includes(String(e.id)))).sort((a,b)=>((a.date+' '+(a.time||'99:99')).localeCompare(b.date+' '+(b.time||'99:99'))))}
 function card(e){
 const ticket=e.soldOut?`<a href="${esc(e.url)}" target="_self" rel="noopener noreferrer" class="btn disabled">Välja müüdud ↗</a>`:e.directTicket?`<a href="${esc(e.url)}" target="_self" rel="noopener noreferrer" class="btn gold">Osta piletid ↗</a>`:`<a href="${esc(e.url)}" target="_self" rel="noopener noreferrer" class="btn gold">Ürituse info ↗</a>`;
-return `<article class="event"><div class="eventbody"><div class="eventHeading"><span class="typeLabel">${esc(e.category)}</span><span class="venueLabel">${esc(e.district)}</span></div><div class="when">${esc(formatDate(e.date))} ${e.time?'· '+esc(e.time):''}</div><h3 data-detail="${e.id}" tabindex="0" role="button" aria-label="Vaata ürituse infot">${esc(e.title)}</h3><div class="meta">⌖ ${esc(e.venue)}${e.address?' · '+esc(e.address):''}<br>${e.age==='18+'?'Vanusepiirang 18+':'Vanusepiirang kinnitamata'}</div><div class="foot"><span class="price">${esc(e.price)}</span><span class="age">${esc(e.seller)}</span></div><div class="actions"><button class="btn gold" data-detail="${e.id}">Vaata lähemalt</button>${ticket}<button class="btn" data-select="${e.id}">⌖ Kaardil</button></div></div></article>`;
+return `<article class="event"><div class="eventbody"><div class="eventHeading"><span class="typeLabel">${esc(e.category)}</span><span class="venueLabel">${esc(e.district)}</span></div><div class="when">${esc(formatDate(e.date))} ${e.time?'· '+esc(e.time):''}</div><h3 data-detail="${e.id}" tabindex="0" role="button" aria-label="Vaata ürituse infot">${esc(e.title)}</h3><div class="meta">⌖ ${esc(e.venue)}${e.address?' · '+esc(e.address):''}<br>${e.age==='18+'?'Vanusepiirang 18+':'Vanusepiirang kinnitamata'}</div><div class="foot"><span class="price">${esc(e.price)}</span><span class="age">${esc(e.seller)}</span></div><div class="actions"><button class="btn gold" data-detail="${e.id}">Vaata lähemalt</button>${ticket}<button class="btn" data-select="${e.id}">⌖ Kaardil</button></div><button class="lab-favorite ${labSaved.favorites.includes(String(e.id))?'on':''}" type="button" data-lab-fav="${e.id}">${labSaved.favorites.includes(String(e.id))?'❤️ Lemmikutes':'♡ Salvesta lemmikuks'}</button><button class="lab-favorite" type="button" data-lab-discuss="${e.id}">💬 Arutelu</button><button class="lab-favorite" type="button" data-lab-share="${e.id}">↗ Jaga sõbraga</button></div></article>`;
 }
-function render(){visible=filtered();$('count').textContent=visible.length+' üritust';$('cards').innerHTML=visible.length?visible.map(card).join(''):'<div class="empty">Sellele otsingule pole tulevasi üritusi.</div>';$('cards').querySelectorAll('[data-detail]').forEach(el=>{el.onclick=()=>openDetail(Number(el.dataset.detail));el.onkeydown=ev=>{if(ev.key==='Enter')openDetail(Number(el.dataset.detail))}});$('cards').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.select),true));$('locations').innerHTML=visible.filter(e=>e.address).map(e=>`<button class="locationbtn" data-go="${e.id}">${esc(e.venue)}<span>⌖</span></button>`).join('');$('locations').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.go),true));if(selected&&!visible.some(e=>e.id===selected.id))selected=null;if(!selected&&visible.length){selected=visible.find(e=>e.address)||visible[0];setGoogle(selected)}refreshMarkers()}
+function render(){visible=filtered();$('count').textContent=visible.length+' üritust';$('cards').innerHTML=visible.length?visible.map(card).join(''):'<div class="empty">Sellele otsingule pole tulevasi üritusi.</div>';$('cards').querySelectorAll('[data-detail]').forEach(el=>{el.onclick=()=>openDetail(Number(el.dataset.detail));el.onkeydown=ev=>{if(ev.key==='Enter')openDetail(Number(el.dataset.detail))}});$('cards').querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.select),true));$('locations').innerHTML=visible.filter(e=>e.address).map(e=>`<button class="locationbtn" data-go="${e.id}">${esc(e.venue)}<span>⌖</span></button>`).join('');$('locations').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.go),true));if(selected&&!visible.some(e=>e.id===selected.id))selected=null;if(!selected&&visible.length){selected=visible.find(e=>e.address)||visible[0];setGoogle(selected)}refreshMarkers();if(typeof labRefreshExtra==='function')labRefreshExtra()}
 function openDetail(id){const e=EVENTS.find(x=>x.id===id);if(!e)return;const d=VERIFIED_DETAILS[id]||{};const facts=[['Kuupäev',formatDate(e.date)],['Algus',e.time||'Korraldaja lehel'],['Koht',e.venue],['Aadress',e.address||'Vaata korraldaja lehelt'],['Vanusepiirang',d.age||(e.age==='18+'?'18+':'Ei ole kinnitatud')],['Pilet',e.price]];$('detailContent').innerHTML=`<div class="detailContent"><span class="eyebrow">${esc(e.category)} · ${esc(e.district)}</span><h2>${esc(e.title)}</h2><p>${esc(d.description||'Ürituse täpne programm ja kirjeldus ei ole NIGHTLYs veel ametlikust allikast kinnitatud. Vaata korraldaja lehte, et saada ajakohane info.')}</p><h3>Kes esineb?</h3><p>${esc(d.artists||'Esinejate nimekiri ei ole veel kinnitatud. Vaata ürituse ametlikku lehte.')}</p>${d.ends?`<p><strong>Lõpp:</strong> ${esc(d.ends)}</p>`:''}<div class="detailFacts">${facts.map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}</div><div class="detailButtons"><a class="btn gold" href="${esc(e.url)}" target="_self" rel="noopener noreferrer">${e.directTicket?'Osta piletid ↗':'Ürituse allikas ↗'}</a><a class="btn" href="${esc(mapsSearch(e))}" target="_self" rel="noopener noreferrer">Google Maps ↗</a></div><p style="font-size:12px">Allikas: <a href="${esc(d.source||e.url)}" target="_self" rel="noopener noreferrer">Korraldaja / piletimüüja leht ↗</a>. Puuduvad andmed on märgitud kinnitamata.</p></div>`;$('detailOverlay').classList.add('open');document.body.style.overflow='hidden'}
 function closeDetail(){$('detailOverlay').classList.remove('open');document.body.style.overflow=''}
 $('closeDetail').onclick=closeDetail;$('detailOverlay').onclick=e=>{if(e.target===$('detailOverlay'))closeDetail()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});
@@ -226,6 +400,104 @@ try { drawChips();render();initMap();loadPublicFacebookEvents(); } catch(err) { 
   document.addEventListener('visibilitychange',()=>{
     if(document.visibilityState==='visible')ping();
   });
+})();
+</script>
+<script>
+function labMini(e){return '<article class="lab-mini"><div class="lab-label">'+esc(e.category||'ÜRITUS')+'</div><h3>'+esc(e.title)+'</h3><p class="meta">📅 '+esc(e.date)+' '+esc(e.time||'')+'<br>📍 '+esc(e.venue||e.district||'Tallinn')+'<br>🎟 '+esc(e.price||'Hind teadmata')+'</p><a class="btn gold" href="'+(String(e.url||'').startsWith('https://')?esc(e.url):'#')+'" target="_blank" rel="noopener noreferrer">Vaata üritust ↗</a></article>'}
+function labRefreshExtra(){
+ const upcoming=EVENTS.filter(e=>isNightlifeEvent(e)&&e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date));
+ const tonight=upcoming.filter(e=>e.date===today());
+ $('labTonight').innerHTML=tonight.slice(0,6).map(labMini).join('')||'<div class="lab-empty">Tänaseid üritusi automaatvoos ei leitud.</div>';
+
+ const selector=$('labCommentEvent'),old=selector.value;
+ selector.innerHTML='<option value="">Vali üritus</option>'+upcoming.slice(0,120).map(e=>'<option value="'+esc(e.id)+'">'+esc(e.title)+'</option>').join('');
+ if(old&&upcoming.some(e=>String(e.id)===old))selector.value=old;
+ labCommentsDraw();
+}
+function labCommentsDraw(){
+ const html=target=>labSaved.comments.filter(x=>x.target===target).slice(-20).reverse().map(x=>'<div class="lab-comment"><strong>'+esc(x.nick)+'</strong><p>'+esc(x.message)+'</p><small>'+esc(x.date)+'</small></div>').join('')||'<div class="lab-hint">Kommentaare veel pole.</div>';
+ $('labGeneralList').innerHTML=html('general');
+ $('labEventList').innerHTML=html($('labCommentEvent').value||'__none__');
+}
+function labCommentSubmit(form,target){const fd=new FormData(form),nick=String(fd.get('nick')||'').trim(),message=String(fd.get('message')||'').trim();if(!target||!nick||!message)return false;labSaved.comments.push({target,nick:nick.slice(0,24),message:message.slice(0,500),date:new Date().toLocaleString('et-EE')});labPersist();form.reset();labCommentsDraw();return true}
+$('labGeneralForm').addEventListener('submit',e=>{e.preventDefault();labCommentSubmit(e.target,'general')});
+$('labEventForm').addEventListener('submit',e=>{e.preventDefault();if(!labCommentSubmit(e.target,$('labCommentEvent').value))alert('Vali kõigepealt üritus.')});
+$('labCommentEvent').onchange=labCommentsDraw;
+$('labFree').onclick=()=>{labFreeOnly=!labFreeOnly;$('labFree').classList.toggle('on',labFreeOnly);render()};
+$('labOnlyFav').onclick=()=>{labFavOnly=!labFavOnly;$('labOnlyFav').classList.toggle('on',labFavOnly);render()};
+async function nightlyShare(title,text,url){
+  const payload={title,text,url};
+  if(navigator.share){try{await navigator.share(payload);$('labShareStatus').textContent='Jagamismenüü avati.';return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+' '+url);$('labShareStatus').textContent='Jagamislink kopeeritud. Saad selle sõbrale saata.';return}catch(e){}
+  window.prompt('Kopeeri see link sõbrale:',url);
+  $('labShareStatus').textContent='Kui automaatne jagamine ei toimi, kopeeri avanenud link käsitsi.';
+}
+function nightlyShareEvent(id){
+ const e=EVENTS.find(item=>String(item.id)===String(id));
+ if(!e)return;
+ const url=/^https:\/\//.test(e.url||'')?e.url:location.href;
+ nightlyShare(e.title,'NIGHTLY soovitab: '+e.title+' · '+e.date+' · '+e.venue+'.',url);
+}
+$('labSharePage').onclick=()=>nightlyShare('NIGHTLY – Tallinna üritused','Vaata NIGHTLY üritusi Tallinnas!',location.href.split('#')[0]);
+$('labCopyPage').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('labShareStatus').textContent='NIGHTLY link kopeeritud!'}catch(e){window.prompt('Kopeeri link:',location.href.split('#')[0])}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lab-share]');if(b){nightlyShareEvent(b.dataset.labShare)}});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-lab-fav]');if(f){const id=f.dataset.labFav;labSaved.favorites=labSaved.favorites.includes(id)?labSaved.favorites.filter(x=>x!==id):[...labSaved.favorites,id];labPersist();render();return}const d=e.target.closest('[data-lab-discuss]');if(d){$('labCommentEvent').value=d.dataset.labDiscuss;labCommentsDraw();$('labComments').scrollIntoView({behavior:'smooth'})}});
+function labNumericPrice(e){if(labIsFree(e))return 0;const m=String(e.price||'').match(/(?:€\s*|^|alates\s*|from\s*€\s*)(\d+(?:[.,]\d+)?)/i);return m?Number(m[1].replace(',','.')):null}
+function labSuggest(){
+ const q=$('labWish').value.toLocaleLowerCase('et').trim();
+ if(!q){$('labAnswer').textContent='Kirjuta soov või vali näide, näiteks „tasuta kontsert”.';$('labResults').innerHTML='';return}
+ const budget=q.match(/(?:alla|kuni|max)\s*(\d{1,3})/);
+ const max=budget?Number(budget[1]):null;
+ const now=today(),tomorrow=new Date(now+'T12:00:00');tomorrow.setDate(tomorrow.getDate()+1);
+ const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const tomorrowISO=iso(tomorrow);
+ const isWeekend=/nädalavahetus|nädalalõpp|weekend/.test(q);
+ const dayFilter=/homme/.test(q)?e=>e.date===tomorrowISO:/täna|tonight/.test(q)?e=>e.date===now:isWeekend?e=>{const d=new Date(e.date+'T12:00:00').getDay();return (d===5||d===6||d===0)&&e.date>=now}:e=>true;
+ const aliases=[{words:['house','techno','dj'],test:e=>/dj|club|hall|öök(lubi)?|pidu|house|techno/i.test([e.title,e.category,e.venue].join(' '))},{words:['kontsert','live','bänd','muusika'],test:e=>/kontsert|live|bänd|album|concert|music/i.test([e.title,e.category].join(' '))},{words:['festival'],test:e=>/festival/i.test([e.category,e.title].join(' '))}];
+ const category=aliases.find(a=>a.words.some(w=>q.includes(w)));
+ const areas=['kesklinn','põhja-tallinn','lasnamäe','mustamäe','kristiine','haabersti','nõmme','pirita'];
+ const area=areas.find(x=>q.includes(x));
+ const result=EVENTS.filter(e=>isNightlifeEvent(e)&&e.date>=now&&dayFilter(e)).filter(e=>{
+  if(/tasuta|free/.test(q)&&!labIsFree(e))return false;
+  if(max!==null&&(labNumericPrice(e)===null||labNumericPrice(e)>max))return false;
+  if(category&&!category.test(e))return false;
+  if(area&&String(e.district).toLocaleLowerCase('et')!==area)return false;
+  return true
+ }).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||'')).slice(0,6);
+ $('labAnswer').textContent=result.length?'✨ Leidsin '+result.length+' sobivat üritust sinu soovile „'+q+'”. Vaata valikuid allpool.':'💬 Praegu ei leidnud sellele soovile sobivaid tulevasi üritusi. Proovi näiteks „kontsert”, „tasuta” või vali teine päev.';
+ $('labResults').innerHTML=result.map(labMini).join('');
+}
+document.querySelectorAll('[data-lab-prompt]').forEach(b=>b.onclick=()=>{$('labWish').value=b.dataset.labPrompt;labSuggest()});
+$('labFind').onclick=labSuggest;$('labWish').addEventListener('keydown',e=>{if(e.key==='Enter')labSuggest()});
+try{labRefreshExtra()}catch(e){console.warn('LAB extras',e)}
+</script>
+<script>
+(function(){
+'use strict';
+const byId=id=>document.getElementById(id);
+const defs=[['nightlyAddEvent','nightlyAddStatus','nightly-lisa-uritus'],['nightlyContactForm','nightlyContactStatus','nightly-kontakt'],['nightlyReportForm','nightlyReportStatus','nightly-veateade']];
+defs.forEach(([formId,statusId,name])=>{
+ const form=byId(formId),status=byId(statusId),button=form.querySelector('button[type="submit"]');
+ form.querySelector('[data-copy-form]').addEventListener('click',async()=>{
+  if(!form.reportValidity())return;
+  const text=[...new FormData(form).entries()].filter(([k,v])=>k!=='form-name'&&k!=='robot-valja'&&String(v).trim()).map(([k,v])=>k+': '+v).join('\n');
+  try{await navigator.clipboard.writeText(text);status.textContent='Päringu andmed kopeeritud.'}catch(e){window.prompt('Kopeeri andmed:',text)}
+ });
+ let sending=false;
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(sending||!form.reportValidity())return;
+  sending=true;button.disabled=true;const old=button.textContent;
+  button.textContent='Saadetakse…';status.textContent='Päringut saadetakse…';
+  const data=new FormData(form);data.set('form-name',name);
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+   const response=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString(),signal:controller.signal});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   status.textContent='Päring on vastu võetud! Aitäh, vaatame selle üle.';form.reset();
+  }catch(error){status.textContent='Päringu saatmine ebaõnnestus. Andmed jäid alles; proovi uuesti või kopeeri need.'}
+  finally{clearTimeout(timeout);button.disabled=false;button.textContent=old;sending=false;}
+ });
+});
 })();
 </script>
 </body></html>
