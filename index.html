@@ -72,9 +72,35 @@ header .nav a{padding:10px 2px;cursor:pointer}
 <style>
 #mapFallback{display:none;height:380px;width:100%;border:0;background:#252525}
 </style>
+<style>
+/* NIGHTLY 10.12 launch announcement, independent from the unreleased update */
+.nightlyDropTicker{overflow:hidden;position:relative;width:100%;height:39px;display:flex;align-items:center;background:linear-gradient(90deg,#23170b,#0d0b0c 40%,#23170b);border-bottom:1px solid #9c743b;color:#ecc78b;white-space:nowrap;box-sizing:border-box}
+.nightlyDropTicker .nightlyTickerRail{display:flex;width:max-content;flex:0 0 auto;animation:nightlyTickerMove 26s linear infinite;will-change:transform}
+.nightlyDropTicker .nightlyTickerSegment{display:flex;align-items:center;gap:22px;flex-shrink:0;padding:0 22px;letter-spacing:.11em;font-size:12px;font-weight:800}
+.nightlyDropTicker .nightlyTickerSegment em{color:#fff3d4;font-style:normal}
+.nightlyDropTicker .nightlyTickerSegment b{color:#f3be5b;font-size:15px}
+@keyframes nightlyTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.nightlyDropTicker{height:36px}.nightlyDropTicker .nightlyTickerSegment{font-size:11px;gap:16px;padding:0 16px}.nightlyDropTicker .nightlyTickerRail{animation-duration:22s}}
+@media(prefers-reduced-motion:reduce){.nightlyDropTicker .nightlyTickerRail{animation:none}}
+</style>
 </head>
 <body>
 <header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="/koostoo.html">Koostöö</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<div class="nightlyDropTicker" id="nightlyDropTicker" role="status" aria-label="NIGHTLY suur uuendus 10. detsembril kell 18.00, 11 uut võimalust">
+  <div class="nightlyTickerRail" aria-hidden="true">
+    <div class="nightlyTickerSegment"><b>✦</b><em>NIGHTLY BIG UPDATE</em><b>✦</b> 10.12.2026 KELL 18:00 <b>✦</b> 11 UUT VÕIMALUST <b>✦</b> YOUR CITY. YOUR NIGHT.</div>
+    <div class="nightlyTickerSegment"><b>✦</b><em>NIGHTLY BIG UPDATE</em><b>✦</b> 10.12.2026 KELL 18:00 <b>✦</b> 11 UUT VÕIMALUST <b>✦</b> YOUR CITY. YOUR NIGHT.</div>
+  </div>
+</div>
+<script>
+(function(){
+  try{
+    const t=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tallinn',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+    if(t>='2026-12-10 18:00'){const el=document.getElementById('nightlyDropTicker');if(el)el.remove();}
+  }catch(e){}
+})();
+</script>
+
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused">
 <div class="toolbar"><input class="control" id="search" placeholder="⌕  Otsi üritust, artisti või klubi"><select class="control" id="district"><option value="">Kõik linnaosad</option></select><input class="control" type="date" id="date" aria-label="Kuupäev"><select class="control" id="age"><option value="">Iga vanusepiirang</option><option value="18+">18+</option><option value="muu">Muud / teadmata</option></select><button class="reset" id="reset">Tühjenda</button></div>
