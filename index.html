@@ -125,7 +125,7 @@ header .nav a{padding:10px 2px;cursor:pointer}
 @media(max-width:440px){.nightly-service-form,}
 </style></head>
 <body>
-<header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#lisa-uritus">Lisa üritus</a><a href="#abi">KKK</a><a href="#kontakt">Kontakt</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a><a href="https://www.instagram.com/nightly.est/" target="_blank" rel="noopener noreferrer" aria-label="NIGHTLY Instagram @nightly.est">◎ Instagram</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#abi">KKK</a><a href="#kontakt">Kontakt</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a><a href="https://www.instagram.com/nightly.est/" target="_blank" rel="noopener noreferrer" aria-label="NIGHTLY Instagram @nightly.est">◎ Instagram</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
 <div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
@@ -190,29 +190,12 @@ header .nav a{padding:10px 2px;cursor:pointer}
   <p class="lab-small-note" style="margin-top:16px">NIGHTLY on ürituste avastamise keskkond. Ürituste toimumise, piletite ja tingimuste lõplikku infot kontrolli alati korraldaja lehelt.</p>
 </section>
 
-<section id="lisa-uritus" class="lab-panel nightly-service" aria-labelledby="n-add-heading">
- <div class="eyebrow">KORRALDAJATELE · NIGHTLY</div>
- <h2 class="lab-title" id="n-add-heading">🎟 LISA OMA <span>ÜRITUS</span></h2>
- <p class="lab-hint">Korraldad Tallinnas kontserti, DJ-õhtut, festivali või ööklubiüritust? Saada meile oma ürituse andmed. Päring saadetakse NIGHTLY vormi kaudu. Ürituse avaldame pärast andmete kontrollimist.</p>
- <form id="nightlyAddEvent" class="nightly-service-form" name="nightly-lisa-uritus" method="POST" action="/" data-netlify="true" netlify-honeypot="robot-valja"><input type="hidden" name="form-name" value="nightly-lisa-uritus"><p hidden><label>Jäta tühjaks <input name="robot-valja"></label></p>
-  <label>Ürituse nimi *<input name="name" required maxlength="120" placeholder="Näiteks: Friday Night DJ"></label>
-  <label>Kuupäev *<input name="date" type="date" required></label>
-  <label>Algusaeg<input name="time" type="time"></label>
-  <label>Asukoht *<input name="venue" required maxlength="120" placeholder="Klubi, kontserdipaik…"></label>
-  <label>Korraldaja e-post *<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="nimi@ettevote.ee"></label>
-  <label>Ürituse ametlik link *<input name="url" type="url" required pattern="https://.*" placeholder="https://…"></label>
-  <label style="grid-column:1/-1">Lisainfo<textarea name="details" maxlength="1600" rows="3" placeholder="Piletihind, vanusepiirang, kirjeldus…"></textarea></label>
-  <div class="nightly-form-actions"><button type="submit" class="lab-control on">Saada ürituse päring</button><button type="button" class="lab-control" data-copy-form="nightlyAddEvent">Kopeeri päring</button></div>
- </form>
- <p class="nightly-form-status" id="nightlyAddStatus" role="status" aria-live="polite"></p>
-</section>
 <section id="abi" class="lab-panel nightly-service">
  <div class="eyebrow">ABIKESKUS · NIGHTLY</div><h2 class="lab-title">❓ KORDUMA KIPPUVAD <span>KÜSIMUSED</span></h2>
  <div class="nightly-faq">
   <details><summary>Kas NIGHTLY kasutamine on tasuta?</summary><p>Jah, NIGHTLYs ürituste otsimine ja avastamine on tasuta. Üritusele sissepääs või pilet võib olla tasuline.</p></details>
   <details><summary>Kust ürituste info tuleb?</summary><p>NIGHTLY koondab avalikest ürituseallikatest infot. Andmed võivad muutuda, seepärast kontrolli enne minekut korraldaja ametlikult lehelt kuupäeva, asukohta, vanusepiirangut ja piletihinda.</p></details>
   <details><summary>Kas NIGHTLY müüb pileteid?</summary><p>Ei. Ürituse juurest liigud piletimüüja või korraldaja lehele, kus kehtivad nende tingimused.</p></details>
-  <details><summary>Kuidas lisada oma üritus?</summary><p>Kasuta jaotist „Lisa oma üritus”. Täida ürituse lisamise vorm ja saada see NIGHTLYle.</p></details>
   <details><summary>Kas kommentaare näevad kõik?</summary><p>Veel mitte. Kommentaarid ja lemmikud salvestatakse ainult sinu seadme brauserisse. Avalikeks aruteludeks on vaja eraldi serverit ja modereerimist.</p></details>
   <details><summary>Miks mõni üritus puudub või on vale infoga?</summary><p>Korraldajad võivad infot muuta ning kõik sündmused ei pruugi jõuda meie andmeallikatesse. Saad probleemist teatada alloleva vormiga.</p></details>
  </div>
@@ -246,7 +229,7 @@ header .nav a{padding:10px 2px;cursor:pointer}
  <p class="lab-hint">See teave kirjeldab NIGHTLY veebilehe andmekasutust. Andmekaitse tingimused tuleb enne avaldamist üle vaadata ja vajadusel täiendada.</p>
  <div class="nightly-faq">
   <details open><summary>Milliseid andmeid see veebileht salvestab?</summary><p>Veebileht kasutab brauseri kohalikku salvestusruumi lemmikute, kommentaaride ja sinu brauseris toimunud statistikanäitajate jaoks. Teistel külastajatel pole neile andmetele ligipääsu.</p></details>
-  <details><summary>Mis juhtub vormide täitmisel?</summary><p>Ürituse lisamise, kontakti ja veast teatamise vormid edastavad sinu sisestatud andmed Netlify Forms teenusesse. Saadetud päringud töödeldakse Netlify Forms teenuses ning nendele juurdepääsu omab NIGHTLY haldaja.</p></details>
+  <details><summary>Mis juhtub vormide täitmisel?</summary><p>Kontakti ja veast teatamise vormid edastavad sinu sisestatud andmed Netlify Forms teenusesse. Saadetud päringud töödeldakse Netlify Forms teenuses ning nendele juurdepääsu omab NIGHTLY haldaja.</p></details>
   <details><summary>Kas kasutame välisteenuseid?</summary><p>Lehel võib kasutada kaardi- ja ürituseallikate teenuseid ning väliseid piletilinke. Nende avamisel võivad kehtida vastavate teenusepakkujate küpsiste ja andmekaitse tingimused. Netlify majutamine võib kaasa tuua tehnilise päringulogimise teenusepakkuja poolt.</p></details>
   <details><summary>Kuidas andmeid eemaldada?</summary><p>Lemmikute, kommentaaride ja kohaliku statistika eemaldamiseks kustuta selle lehe veebisaidi andmed oma brauseri seadetes. Vormidega saadetud andmete kohta kirjuta aadressil <a href="mailto:tarbejakob@gmail.com" class="nightly-link">tarbejakob@gmail.com</a>.</p></details>
  </div>
@@ -475,7 +458,7 @@ try{labRefreshExtra()}catch(e){console.warn('LAB extras',e)}
 (function(){
 'use strict';
 const byId=id=>document.getElementById(id);
-const defs=[['nightlyAddEvent','nightlyAddStatus','nightly-lisa-uritus'],['nightlyContactForm','nightlyContactStatus','nightly-kontakt'],['nightlyReportForm','nightlyReportStatus','nightly-veateade']];
+const defs=[['nightlyContactForm','nightlyContactStatus','nightly-kontakt'],['nightlyReportForm','nightlyReportStatus','nightly-veateade']];
 defs.forEach(([formId,statusId,name])=>{
  const form=byId(formId),status=byId(statusId),button=form.querySelector('button[type="submit"]');
  form.querySelector('[data-copy-form]').addEventListener('click',async()=>{
