@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T06:38:00.559365+00:00",
+  "updatedAt": "2026-12-10T14:47:46.256305+00:00",
   "source": "Viidad + SKENE.INFO + Apify Facebook public Tallinn event listings",
   "events": [
     {
@@ -936,6 +936,40 @@
       "unverified": true
     },
     {
+      "id": 1867244171,
+      "title": "LIFT99 Christmas Party",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "venue": "LIFT99 Telliskivi Hub",
+      "address": "Telliskivi 60a/5, B-building, 10412, Tallinn",
+      "district": "Põhja-Tallinn",
+      "category": "Ööklubi",
+      "price": "free",
+      "url": "https://luma.com/n2aqclcq",
+      "seller": "Luma",
+      "age": "Kontrolli korraldajalt",
+      "directTicket": false,
+      "soldOut": false,
+      "unverified": true
+    },
+    {
+      "id": 2200623808,
+      "title": "Legendaarne LIVE: VK \"TIISER\" albumiesitlus",
+      "date": "2026-12-18",
+      "time": "20:00",
+      "venue": "Legendaarne Raadio",
+      "address": "Krulli tänav 2b, 10416 Tallinn, Harju maakond",
+      "district": "Kesklinn",
+      "category": "Kontsert",
+      "price": "€5",
+      "url": "https://fienta.com/et/vk-tiiser",
+      "seller": "Fienta",
+      "age": "Kontrolli korraldajalt",
+      "directTicket": false,
+      "soldOut": false,
+      "unverified": true
+    },
+    {
       "id": 6014715342,
       "title": "DJ TD | Kohvik Tops",
       "date": "2026-12-18",
@@ -1160,6 +1194,23 @@
       "category": "Kontsert",
       "price": "from €30",
       "url": "https://fienta.com/et/jan-blomqvist",
+      "seller": "Fienta",
+      "age": "Kontrolli korraldajalt",
+      "directTicket": false,
+      "soldOut": false,
+      "unverified": true
+    },
+    {
+      "id": 2877999962,
+      "title": "Terminal Live: An-Marlen (Akustiline)",
+      "date": "2026-12-21",
+      "time": "20:00",
+      "venue": "Terminal Records&Bar",
+      "address": "Telliskivi tänav 60/2, 10412 Tallinn, Harju maakond",
+      "district": "Põhja-Tallinn",
+      "category": "Kontsert",
+      "price": "€20",
+      "url": "https://fienta.com/et/222097",
       "seller": "Fienta",
       "age": "Kontrolli korraldajalt",
       "directTicket": false,
