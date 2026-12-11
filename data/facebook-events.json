@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T06:26:33.481702+00:00",
+  "updatedAt": "2026-12-11T14:38:00.574475+00:00",
   "events": [
     {
       "id": 4262037094,
@@ -417,6 +417,25 @@
       "unverified": true
     },
     {
+      "id": 3141535521,
+      "title": "Legendaarne Live: VK «Tiiser» albumiesitlus",
+      "date": "2026-12-18",
+      "time": "",
+      "venue": "Legendaarne Raadio",
+      "address": "",
+      "district": "Kesklinn",
+      "category": "Kontsert",
+      "price": "Kontrolli korraldajalt",
+      "url": "https://www.facebook.com/events/1912243573242552/",
+      "seller": "Facebook",
+      "source": "SKENE.INFO",
+      "sourceUrl": "https://klubi.skene.info/",
+      "age": "Kontrolli korraldajalt",
+      "directTicket": false,
+      "soldOut": false,
+      "unverified": true
+    },
+    {
       "id": 4216026351,
       "title": "Machine Nation 18.12",
       "date": "2026-12-18",
@@ -616,6 +635,25 @@
       "category": "Kontsert",
       "price": "Kontrolli korraldajalt",
       "url": "https://www.facebook.com/events/1619036785941201/",
+      "seller": "Facebook",
+      "source": "SKENE.INFO",
+      "sourceUrl": "https://klubi.skene.info/",
+      "age": "Kontrolli korraldajalt",
+      "directTicket": false,
+      "soldOut": false,
+      "unverified": true
+    },
+    {
+      "id": 5402701671,
+      "title": "SPLASH! 4TH B-DAY at Studio",
+      "date": "2026-12-19",
+      "time": "",
+      "venue": "Studio",
+      "address": "",
+      "district": "Kesklinn",
+      "category": "Ööklubi",
+      "price": "Kontrolli korraldajalt",
+      "url": "https://www.facebook.com/events/1442279751039027",
       "seller": "Facebook",
       "source": "SKENE.INFO",
       "sourceUrl": "https://klubi.skene.info/",
