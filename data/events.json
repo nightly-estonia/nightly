@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T06:55:12.780606+00:00",
+  "updatedAt": "2026-12-13T14:17:45.437248+00:00",
   "source": "Viidad + SKENE.INFO + Apify Facebook public Tallinn event listings",
   "events": [
     {
@@ -934,6 +934,23 @@
       "category": "Ööklubi",
       "price": "price unknown",
       "url": "https://allevents.in/tallinn/aastavahetuse-pidu-x-mahavok/200031220580517",
+      "seller": "AllEvents Tallinn",
+      "age": "Kontrolli korraldajalt",
+      "directTicket": false,
+      "soldOut": false,
+      "unverified": true
+    },
+    {
+      "id": 4279529823,
+      "title": "New Year's Eve Party: Airi & FUN TIME @Scotland Yard Tallinn",
+      "date": "2026-12-31",
+      "time": "",
+      "venue": "Scotland Yard",
+      "address": "Rotermanni kohvik, Mere puiestee, Kesklinn, Tallinn, 10111 Harju Maakond, Eesti",
+      "district": "Kesklinn",
+      "category": "Ööklubi",
+      "price": "price unknown",
+      "url": "https://allevents.in/tallinn/new-years-eve-party-airi-and-fun-time-scotland-yard-tallinn/200031283873137",
       "seller": "AllEvents Tallinn",
       "age": "Kontrolli korraldajalt",
       "directTicket": false,
