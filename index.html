@@ -139,9 +139,19 @@ header .nav a{padding:10px 2px;cursor:pointer}
 .nightly-install-dialog p{line-height:1.55}
 .nightly-install-dialog .close{float:right;border:0;background:#312b25;color:#fff;padding:6px 11px;border-radius:8px;font-size:22px}
 </style>
+<style>
+/* NIGHTLY APP 2027 teaser: one lightweight CSS-only marquee. */
+.nightly-app-teaser{overflow:hidden;white-space:nowrap;background:#13100e;border-top:1px solid #6f542b;border-bottom:1px solid #6f542b;color:#e3c17b;position:relative;z-index:1001;padding:10px 0;font:800 12px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.13em}
+.nightly-app-teaser__track{display:flex;width:max-content;animation:nightly-app-scroll 30s linear infinite;will-change:transform}
+.nightly-app-teaser__segment{flex:none;padding-right:3rem}
+@keyframes nightly-app-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.nightly-app-teaser__track{animation:none}.nightly-app-teaser{white-space:normal;text-align:center}.nightly-app-teaser__segment+span{display:none}}
+</style>
 </head>
 <body>
 <header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#abi">KKK</a><a href="#kontakt">Kontakt</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a><a href="https://www.instagram.com/nightly.est/" target="_blank" rel="noopener noreferrer" aria-label="NIGHTLY Instagram @nightly.est">◎ Instagram</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
+<div class="nightly-app-teaser" role="status" aria-label="NIGHTLY telefoniäpp tuleb 2027. aastal"><div class="nightly-app-teaser__track"><span class="nightly-app-teaser__segment">✦ NIGHTLY APP TULEB 2027 ✦ NIGHTLY TELEFONIÄPP ON TULEKUL ✦ YOUR CITY. YOUR NIGHT. ✦</span><span class="nightly-app-teaser__segment" aria-hidden="true">✦ NIGHTLY APP TULEB 2027 ✦ NIGHTLY TELEFONIÄPP ON TULEKUL ✦ YOUR CITY. YOUR NIGHT. ✦</span></div></div>
+
 <section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p>
 <div class="nightly-install-row"><button type="button" class="nightly-install-button" id="nightlyInstallButton" aria-haspopup="dialog">⬇ Laadi NIGHTLY äpp alla</button><small>iPhone ja Android · tasuta</small></div></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
