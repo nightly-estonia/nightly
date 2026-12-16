@@ -128,10 +128,22 @@ header .nav a{padding:10px 2px;cursor:pointer}
 
 @media(max-width:680px){.nightly-service-form,.nightly-service-form label[style*="grid-column"]{grid-column:1/-1}}
 @media(max-width:440px){.nightly-service-form,}
-</style></head>
+</style><style>
+.nightly-install-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.nightly-install-row small{color:#c6b8a0;font-size:12px}
+.nightly-install-button{border:1px solid #e3c17b;background:#e3c17b;color:#09090b;border-radius:12px;padding:14px 21px;font-weight:800;font-size:14px;box-shadow:0 6px 22px #e3c17b25}
+.nightly-install-button:hover,.nightly-install-button:focus-visible{background:#f4d893;outline:2px solid #fff;outline-offset:3px}
+.nightly-install-dialog{border:1px solid #b69155;background:#151317;color:#f8f2e7;border-radius:16px;padding:25px;max-width:min(420px,calc(100vw - 28px));box-shadow:0 22px 80px #000b}
+.nightly-install-dialog::backdrop{background:#000b}
+.nightly-install-dialog h2{color:#e3c17b;font-size:22px;margin:0 0 10px}
+.nightly-install-dialog p{line-height:1.55}
+.nightly-install-dialog .close{float:right;border:0;background:#312b25;color:#fff;padding:6px 11px;border-radius:8px;font-size:22px}
+</style>
+</head>
 <body>
 <header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><nav class="nav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#abi">KKK</a><a href="#kontakt">Kontakt</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a><a href="https://www.instagram.com/nightly.est/" target="_blank" rel="noopener noreferrer" aria-label="NIGHTLY Instagram @nightly.est">◎ Instagram</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
-<section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
+<section class="hero" id="avaleht"><div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p>
+<div class="nightly-install-row"><button type="button" class="nightly-install-button" id="nightlyInstallButton" aria-haspopup="dialog">⬇ Laadi NIGHTLY äpp alla</button><small>iPhone ja Android · tasuta</small></div></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
 <main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
 <div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
 <h2 class="lab-title" style="font-size:clamp(28px,5vw,43px)">EI TEA, <span>KUHU MINNA?</span></h2>
@@ -484,5 +496,54 @@ defs.forEach(([formId,statusId,name])=>{
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
+</script>
+<dialog class="nightly-install-dialog" id="nightlyInstallDialog" aria-labelledby="nightlyInstallTitle">
+<button class="close" type="button" id="nightlyInstallClose" aria-label="Sulge">×</button>
+<h2 id="nightlyInstallTitle">📱 NIGHTLY äpp</h2>
+<p id="nightlyInstallInstructions"></p>
+</dialog>
+<script>
+(function(){
+  const button=document.getElementById('nightlyInstallButton');
+  const dialog=document.getElementById('nightlyInstallDialog');
+  const close=document.getElementById('nightlyInstallClose');
+  const help=document.getElementById('nightlyInstallInstructions');
+  let installEvent=null;
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();
+    installEvent=event;
+  });
+  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+  function showInstructions(message){
+    help.textContent=message;
+    if(typeof dialog.showModal==='function') dialog.showModal();
+    else alert(message);
+  }
+  button.addEventListener('click',async()=>{
+    if(isStandalone()){
+      showInstructions('NIGHTLY on juba sinu telefoni avakuvale lisatud. Ava see NIGHTLY ikoonist.');
+      return;
+    }
+    if(installEvent){
+      const event=installEvent;installEvent=null;
+      try{await event.prompt();await event.userChoice;}catch(e){
+        showInstructions('Ava brauseri menüü ja vali „Installi rakendus” või „Lisa avakuvale”.');
+      }
+      return;
+    }
+    const agent=navigator.userAgent||'';
+    const ios=/iPhone|iPad|iPod/.test(agent) || (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(ios){
+      showInstructions('iPhone või iPad: ava see leht Safaris, vajuta Jaga-nuppu (ruut ja ülesnool) ning vali „Lisa avakuvale”. Seejärel vajuta „Lisa”.');
+    }else if(/Android/i.test(agent)){
+      showInstructions('Android: ava Chrome’i menüü (⋮) ning vali „Installi rakendus” või „Lisa avakuvale”. Kui valikut pole, proovi Chrome’i brauseris.');
+    }else{
+      showInstructions('Ava see leht telefonis. iPhone’is vali Safaris Jaga → Lisa avakuvale. Androidis vali Chrome’i menüüst Installi rakendus või Lisa avakuvale.');
+    }
+  });
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  window.addEventListener('appinstalled',()=>{installEvent=null;});
+})();
 </script>
 </body></html>
