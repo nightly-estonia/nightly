@@ -1,0 +1,53 @@
+{
+  "name": "NIGHTLY – Tallinna üritused",
+  "short_name": "NIGHTLY",
+  "description": "Avasta Tallinna peod, kontserdid ja festivalid.",
+  "lang": "et",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/nightly-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/nightly-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/nightly.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": [
+    "entertainment",
+    "lifestyle"
+  ],
+  "shortcuts": [
+    {
+      "name": "Üritused",
+      "short_name": "Üritused",
+      "url": "./#uritused"
+    },
+    {
+      "name": "Kaart",
+      "short_name": "Kaart",
+      "url": "./#kaart"
+    }
+  ]
+}
