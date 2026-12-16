@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="./icons/nightly-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NIGHTLY">
 <script>
 (function(){var now=new Date();var month=now.getMonth(),day=now.getDate();if(month===11||(month===0&&day<=6))document.documentElement.classList.add('nightly-christmas');})();
 </script>
@@ -473,5 +478,11 @@ defs.forEach(([formId,statusId,name])=>{
  });
 });
 })();
+</script>
+<script>
+/* PWA install support; registration stays separate from event refresh and forms. */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
 </script>
 </body></html>
