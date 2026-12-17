@@ -1,5 +1,5 @@
 /* NIGHTLY PWA – cache only static same-origin pages; keep event data live. */
-const CACHE = 'nightly-pwa-v3';
+const CACHE = 'nightly-pwa-v4';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/nightly-192-v2.png', './icons/nightly-512-v2.png', './icons/nightly.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(async cache => {
