@@ -161,6 +161,33 @@ header .nav a{padding:10px 2px;cursor:pointer}
   #uritused,#kaart,#allikad{scroll-margin-top:82px}
 }
 </style>
+<style>
+/* NIGHTLY Motion Lab: lightweight CSS and native browser animations */
+@keyframes nightlyPopIn{0%{opacity:0;transform:translateY(25px) scale(.955);filter:blur(4px)}70%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes nightlyModalPop{from{opacity:0;transform:translateY(24px) scale(.89)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nightlyGoldPulse{0%,100%{box-shadow:0 6px 22px #e3c17b25}50%{box-shadow:0 8px 32px #e3c17b65}}
+@keyframes nightlyClickFlash{0%{transform:translate(-50%,-50%) scale(0);opacity:.5}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.nightly-motion-in{animation:nightlyPopIn .65s cubic-bezier(.16,1,.3,1) both}
+.event{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,border-color .2s ease}
+.event:hover{transform:translateY(-5px);box-shadow:0 12px 30px #0007,0 0 0 1px #e3c17b24}
+button,.btn,.event,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:not(:disabled),.btn{transition:transform .2s cubic-bezier(.22,1.3,.4,1),background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+button:active:not(:disabled),.btn:active{transform:scale(.94)}
+button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible{outline:2px solid #e3c17b;outline-offset:3px}
+.nightly-install-button{animation:nightlyGoldPulse 2.8s ease-in-out infinite}
+.detailOverlay.open{animation:nightlyFade .2s ease both}
+.detailOverlay.open .detailPanel{animation:nightlyModalPop .42s cubic-bezier(.18,1.25,.25,1) both;transform-origin:center}
+@keyframes nightlyFade{from{opacity:0}to{opacity:1}}
+.nightly-install-dialog[open]{animation:nightlyModalPop .35s cubic-bezier(.16,1.2,.3,1) both}
+.nightly-nav-open{animation:nightlyPopIn .32s cubic-bezier(.16,1,.3,1) both;transform-origin:top center}
+.nightly-click-host{position:relative;overflow:hidden}
+.nightly-click-ripple{pointer-events:none;position:absolute;left:var(--nightly-x,50%);top:var(--nightly-y,50%);width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff7d78c 0%,#e3c17b12 72%,transparent 73%);animation:nightlyClickFlash .6s ease-out forwards;z-index:5}
+@media (prefers-reduced-motion:reduce){
+.nightly-motion-in,.detailOverlay.open,.detailOverlay.open .detailPanel,.nightly-install-dialog[open],.nightly-nav-open,.nightly-install-button{animation:none!important}
+.event,button,.btn{transition:none!important}
+.nightly-click-ripple{display:none!important}
+}
+</style>
 </head>
 <body>
 <header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><button class="nightly-menu-toggle" id="nightlyMenuToggle" type="button" aria-expanded="false" aria-controls="nightlyMainNav">☰ Menüü</button><nav class="nav" id="nightlyMainNav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#abi">KKK</a><a href="#kontakt">Kontakt</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a><a href="https://www.instagram.com/nightly.est/" target="_blank" rel="noopener noreferrer" aria-label="NIGHTLY Instagram @nightly.est">◎ Instagram</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
@@ -586,6 +613,47 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
   document.addEventListener('click',e=>{if(!e.target.closest('header'))setOpen(false)});
   window.addEventListener('resize',()=>{if(innerWidth>1100)setOpen(false)});
+})();
+</script>
+
+<script>
+/* Small animations, accessible to reduced-motion users; no network or tracking. */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const selectors='.hero,.lab-panel,.sectionline,.mapcard,.sourcesSection,footer';
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        entry.target.classList.add('nightly-motion-in');
+        observer.unobserve(entry.target);
+      }
+    },{threshold:.08,rootMargin:'0px 0px 24px 0px'});
+    document.querySelectorAll(selectors).forEach(el=>observer.observe(el));
+    // Cards are dynamically rendered: animate only new cards entering view.
+    const cards=document.getElementById('cards');
+    if(cards){
+      const cardObserver=new IntersectionObserver(entries=>{
+        for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('nightly-motion-in');cardObserver.unobserve(entry.target)}}
+      },{threshold:.04});
+      const addCards=()=>cards.querySelectorAll('.event:not([data-nightly-observed])').forEach(el=>{el.dataset.nightlyObserved='1';cardObserver.observe(el)});
+      new MutationObserver(addCards).observe(cards,{childList:true});
+      addCards();
+    }
+  }
+  document.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='mouse'&&event.button!==0)return;
+    const target=event.target.closest('button:not(:disabled),.btn');
+    if(!target||target.closest('.nightly-install-dialog'))return;
+    const box=target.getBoundingClientRect();
+    const ripple=document.createElement('span');
+    ripple.className='nightly-click-ripple';
+    ripple.style.setProperty('--nightly-x',(event.clientX-box.left)+'px');
+    ripple.style.setProperty('--nightly-y',(event.clientY-box.top)+'px');
+    target.classList.add('nightly-click-host');
+    target.appendChild(ripple);
+    ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
+  },{passive:true});
 })();
 </script>
 </body></html>
