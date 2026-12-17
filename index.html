@@ -238,6 +238,10 @@ button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible{outline:2p
 @keyframes n3Card{from{opacity:0;transform:translateY(95px) scale(.6) rotate(-9deg);filter:blur(12px)}to{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.n3-splash::before,.n3-ring,.n3-logo,.n3-cta,.n3-spark,.n3-showcase::before,.n3-demo-card{animation:none!important}.n3-splash.n3-away{transition:none!important}}
 </style>
+<style>/* Keep the event modal close button anchored while pressed. */
+.detailPanel .closeDetail{position:absolute!important;right:13px;top:13px;transform:none!important;transition:background-color .15s ease,border-color .15s ease!important}
+.detailPanel .closeDetail:hover{background:#3a2a19;border-color:#e3c17b}
+</style>
 </head>
 <body>
 <div class="n3-splash" id="nightlyCinemaIntro" role="dialog" aria-modal="true" aria-label="NIGHTLY avaanimatsioon">
@@ -701,7 +705,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   document.addEventListener('pointerdown',event=>{
     if(event.pointerType==='mouse'&&event.button!==0)return;
     const target=event.target.closest('button:not(:disabled),.btn');
-    if(!target||target.closest('.nightly-install-dialog'))return;
+    if(!target||target.matches('.closeDetail')||target.closest('.nightly-install-dialog'))return;
     const box=target.getBoundingClientRect();
     const ripple=document.createElement('span');
     ripple.className='nightly-click-ripple';
