@@ -199,14 +199,60 @@ button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible{outline:2p
 .nightly-motion-tag{display:inline-flex;align-items:center;gap:7px;border:1px solid #82612e;background:#261e14;color:#f0d195;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:.1em;padding:8px 13px;margin:12px 0}
 @media (prefers-reduced-motion:reduce){.hero h1,.hero h1 span,.event.nightly-tapped{animation:none!important}}
 </style>
+<style>
+/* NIGHTLY CINEMATIC 3.0 - intentionally visible, preview only */
+.n3-splash{position:fixed;inset:0;z-index:99990;background:radial-gradient(ellipse at 50% 40%,#5f4329 0%,#1d1513 36%,#050506 77%);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px;isolation:isolate}
+.n3-splash.n3-away{opacity:0;transform:scale(1.09);filter:blur(12px);pointer-events:none;transition:opacity .55s ease,transform .7s ease,filter .7s ease}
+.n3-splash::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 180deg,transparent 0 15%,#f6c96525 22%,transparent 35% 50%,#f6c96524 62%,transparent 75%);animation:n3Rotate 11s linear infinite;z-index:-1}
+.n3-ring{position:absolute;width:min(78vw,420px);aspect-ratio:1;border:1px solid #f7d38a88;border-radius:50%;box-shadow:0 0 30px #f7d38a28, inset 0 0 70px #dfb05120;animation:n3Ring 2.8s ease-in-out infinite}
+.n3-ring.two{width:min(97vw,530px);opacity:.5;animation-delay:.65s}
+.n3-ring.three{width:min(118vw,640px);opacity:.22;animation-delay:1.3s}
+.n3-center{position:relative;text-align:center;max-width:620px;width:100%;padding:20px;display:flex;flex-direction:column;align-items:center;gap:15px}
+.n3-eyebrow{letter-spacing:.33em;color:#d4ad65;font-size:10px;font-weight:900;text-shadow:0 0 16px #f0c16d}
+.n3-logo{font-size:clamp(54px,16vw,112px);font-weight:950;letter-spacing:-.07em;line-height:1;background:linear-gradient(115deg,#7e5828 0%,#ffedb2 35%,#d1a153 57%,#fff5cf 74%,#97713d 100%);background-size:230% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:n3Shine 2.5s ease-in-out infinite,n3Logo .8s cubic-bezier(.15,1.4,.2,1) both;text-shadow:none}
+.n3-logo .dot{-webkit-text-fill-color:#fff1b7}
+.n3-tag{color:#e9dfd0;font-size:clamp(12px,3vw,16px);font-weight:700;letter-spacing:.15em}
+.n3-cta{margin-top:22px;border:1px solid #f3d9a1;background:linear-gradient(130deg,#f9df9e,#b98739,#ffe8b4);color:#110e09;border-radius:999px;font-weight:950;letter-spacing:.1em;box-shadow:0 8px 55px #e6ad5870;padding:19px 30px;font-size:15px;animation:n3Beat 1.8s ease-in-out infinite;min-width:220px}
+.n3-skip{border:0;background:transparent;color:#cab995;text-decoration:underline;font-size:12px;padding:10px}
+.n3-spark{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 12px 3px #f5bb60;animation:n3Spark var(--dur) ease-in-out infinite;animation-delay:var(--delay)}
+.n3-showcase{margin:18px 0 26px;padding:19px;border:1px solid #82623e;border-radius:19px;background:linear-gradient(125deg,#2c1c17,#121013 55%,#261c14);box-shadow:0 12px 45px #0005;text-align:center;position:relative;overflow:hidden}
+.n3-showcase::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffc56720 50%,transparent 75%);transform:translateX(-130%);animation:n3Sweep 4s ease-in-out infinite;pointer-events:none}
+.n3-showcase strong{font-size:clamp(17px,4vw,25px);color:#ffdc91;letter-spacing:.08em}
+.n3-showcase p{font-size:13px;color:#c5b7a3;line-height:1.5;margin:8px 0 13px}
+.n3-showcase button{border:1px solid #e3c17b;background:#e3c17b;color:#17100a;border-radius:12px;padding:13px 20px;font-weight:900;box-shadow:0 7px 22px #dca35f45}
+.n3-demo{position:fixed;inset:0;z-index:99980;display:none;align-items:center;justify-content:center;background:#030305d9;backdrop-filter:blur(10px);padding:20px}
+.n3-demo.active{display:flex;animation:n3Backdrop .35s ease}
+.n3-demo-card{width:min(400px,100%);border:1px solid #ffd58a;border-radius:25px;padding:38px 23px;text-align:center;background:radial-gradient(ellipse at top,#68462b,#191419 60%,#0b0b0d);box-shadow:0 0 55px #e3b26050;animation:n3Card .65s cubic-bezier(.12,1.4,.2,1) both}
+.n3-demo-card .n3-icon{font-size:55px;display:block;margin-bottom:12px}
+.n3-demo-card h2{color:#ffe1a0;font-size:30px;margin:6px 0 10px}
+.n3-demo-card p{color:#d5c9b5;font-size:15px;line-height:1.5}
+.n3-demo-card button{border-radius:12px;border:1px solid #e3c17b;padding:12px 22px;background:#e3c17b;color:#13100b;font-weight:850;margin-top:12px}
+@keyframes n3Rotate{to{transform:rotate(360deg)}}
+@keyframes n3Ring{0%,100%{transform:scale(.94);opacity:.32}50%{transform:scale(1.04);opacity:.85}}
+@keyframes n3Shine{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes n3Logo{from{transform:scale(.36) rotate(-13deg);opacity:0;filter:blur(15px)}to{transform:scale(1) rotate(0);opacity:1;filter:blur(0)}}
+@keyframes n3Beat{50%{box-shadow:0 5px 70px #ffcc78ba;transform:translateY(-3px) scale(1.03)}}
+@keyframes n3Spark{0%,100%{opacity:0;transform:translateY(25px) scale(.5)}50%{opacity:1;transform:translateY(-22px) scale(1.4)}}
+@keyframes n3Sweep{50%,100%{transform:translateX(140%)}}
+@keyframes n3Backdrop{from{opacity:0}to{opacity:1}}
+@keyframes n3Card{from{opacity:0;transform:translateY(95px) scale(.6) rotate(-9deg);filter:blur(12px)}to{opacity:1;transform:translateY(0) scale(1) rotate(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.n3-splash::before,.n3-ring,.n3-logo,.n3-cta,.n3-spark,.n3-showcase::before,.n3-demo-card{animation:none!important}.n3-splash.n3-away{transition:none!important}}
+</style>
 </head>
 <body>
+<div class="n3-splash" id="nightlyCinemaIntro" role="dialog" aria-modal="true" aria-label="NIGHTLY avaanimatsioon">
+<span class="n3-ring" aria-hidden="true"></span><span class="n3-ring two" aria-hidden="true"></span><span class="n3-ring three" aria-hidden="true"></span>
+<div class="n3-center"><span class="n3-eyebrow">WELCOME TO THE NIGHT</span><div class="n3-logo">NIGHTLY<span class="dot">.</span></div><div class="n3-tag">YOUR CITY. YOUR NIGHT.</div>
+<button type="button" class="n3-cta" id="nightlyCinemaEnter">✦ AVA NIGHTLY ✦</button><button type="button" class="n3-skip" id="nightlyCinemaSkip">Jäta intro vahele</button></div>
+</div>
 <header><a class="brand" href="#avaleht">NIGHTLY<i>.</i></a><button class="nightly-menu-toggle" id="nightlyMenuToggle" type="button" aria-expanded="false" aria-controls="nightlyMainNav">☰ Menüü</button><nav class="nav" id="nightlyMainNav"><a href="#labRecommend">✨ Soovitaja</a><a href="#uritused">Üritused</a><a href="#kaart">Kaart</a><a href="#allikad">Allikad</a><a href="#meist">Meist</a><a href="#abi">KKK</a><a href="#kontakt">Kontakt</a><a href="#labTrending">Uued funktsioonid</a><a href="./koostoo.html">Koostöö</a><a href="https://www.instagram.com/nightly.est/" target="_blank" rel="noopener noreferrer" aria-label="NIGHTLY Instagram @nightly.est">◎ Instagram</a></nav><span class="pill">TALLINN · ESTONIA</span></header>
 <div class="nightly-app-teaser" role="status" aria-label="NIGHTLY telefoniäpp tuleb 2027. aastal"><div class="nightly-app-teaser__track"><span class="nightly-app-teaser__segment">✦ NIGHTLY APP TULEB 2027 ✦ NIGHTLY TELEFONIÄPP ON TULEKUL ✦ YOUR CITY. YOUR NIGHT. ✦</span><span class="nightly-app-teaser__segment" aria-hidden="true">✦ NIGHTLY APP TULEB 2027 ✦ NIGHTLY TELEFONIÄPP ON TULEKUL ✦ YOUR CITY. YOUR NIGHT. ✦</span></div></div>
 
 <section class="hero" id="avaleht"><div><div class="nightly-motion-tag">✦ NIGHTLY MOTION 2.0 · PROOVI KAARDILE VAJUTADA</div><span class="eyebrow">TALLINN AFTER DARK • 2026</span><h1>YOUR CITY.<br><span>YOUR NIGHT.</span></h1><span class="holiday-greeting" aria-label="Häid pühi Tallinnast">✦ HÄID PÜHI, TALLINN! ❄</span><p>Peod, kontserdid ja festivalid Tallinnas. Leia järgmine elamus. Ava ürituse detailid, kontrolli esinejaid ja vanusepiirangut ning vaata asukohta päris kaardil.</p>
 <div class="nightly-install-row"><button type="button" class="nightly-install-button" id="nightlyInstallButton" aria-haspopup="dialog">⬇ Laadi NIGHTLY äpp alla</button><small>iPhone ja Android · tasuta</small></div></div><div class="hero-graphic"><div class="orb"><b>NIGHTLY.</b></div></div></section>
-<main class="main" id="uritused"><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
+<main class="main" id="uritused">
+<div class="n3-showcase" id="nightlyMotionDemo"><strong>✦ NIGHTLY CINEMATIC 3.0 ✦</strong><p>Vajuta allolevat nuppu — proovi uut 3D pop-up efekti.</p><button id="nightlyMotionDemoButton" type="button">⚡ VAATA POP-UP EFEKTI</button></div>
+<div class="n3-demo" id="nightlyMotionDemoPopup" role="dialog" aria-modal="true" aria-labelledby="nightlyMotionDemoTitle"><div class="n3-demo-card"><span class="n3-icon">🌙</span><h2 id="nightlyMotionDemoTitle">NIGHTLY UNLOCKED</h2><p>See on uus NIGHTLY 3D pop-up animatsioon. Sujuv suurendus, kuldne valgus ja liikuv taust.</p><button type="button" id="nightlyMotionDemoClose">✦ SULGE ✦</button></div></div><section id="labRecommend" class="lab-panel" style="border-color:#b08a4d;background:radial-gradient(ellipse at 92% 10%,#74502345,transparent 58%),linear-gradient(140deg,#211c1a,#111114);scroll-margin-top:135px">
 <div class="eyebrow">✨ NIGHTLY SOOVITAJA · UUS</div>
 <h2 class="lab-title" style="font-size:clamp(28px,5vw,43px)">EI TEA, <span>KUHU MINNA?</span></h2>
 <p class="lab-hint">Kirjelda, millist õhtut soovid. NIGHTLY otsib sinu eelistustega sobivad päris üritused ja näitab, miks need sobivad.</p>
@@ -679,6 +725,22 @@ document.addEventListener('pointerdown',function(e){
   card.classList.add('nightly-tapped');
   setTimeout(()=>card.classList.remove('nightly-tapped'),360);
 },{passive:true});
+})();
+</script>
+<script>
+(function(){
+const intro=document.getElementById('nightlyCinemaIntro'),enter=document.getElementById('nightlyCinemaEnter'),skip=document.getElementById('nightlyCinemaSkip');
+const popup=document.getElementById('nightlyMotionDemoPopup'),demo=document.getElementById('nightlyMotionDemoButton'),close=document.getElementById('nightlyMotionDemoClose');
+if(!intro||!enter||!skip||!popup||!demo||!close)return;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finish=()=>{intro.classList.add('n3-away');setTimeout(()=>{intro.hidden=true;intro.style.display='none'},reduced?0:700)};
+enter.addEventListener('click',finish);
+skip.addEventListener('click',finish);
+demo.addEventListener('click',()=>{popup.classList.add('active');close.focus()});
+close.addEventListener('click',()=>{popup.classList.remove('active');demo.focus()});
+popup.addEventListener('click',e=>{if(e.target===popup)close.click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(popup.classList.contains('active'))close.click();else if(!intro.hidden)finish()}});
+if(!reduced){for(let i=0;i<24;i++){let p=document.createElement('span');p.className='n3-spark';let x=(i*41+13)%98,y=(i*67+9)%96;p.style.setProperty('--x',x+'%');p.style.setProperty('--y',y+'%');p.style.setProperty('--dur',(2.5+(i%6)*.55)+'s');p.style.setProperty('--delay',(-i*.47)+'s');intro.appendChild(p)}}
 })();
 </script>
 </body></html>
